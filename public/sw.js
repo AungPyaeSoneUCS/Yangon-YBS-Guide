@@ -1,5 +1,5 @@
 /* YBS Guide service worker — offline shell & static asset caching */
-const CACHE_NAME = 'ybs-guide-v1';
+const CACHE_NAME = 'ybs-guide-v2';
 const CORE_ASSETS = [
   '/',
   '/index.html',

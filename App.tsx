@@ -2996,35 +2996,37 @@ const SettingsPage: React.FC = () => {
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div className="bg-white/5 rounded-2xl p-4 border border-white/10 flex items-center justify-between group">
             <div className="flex items-center gap-3">
-              <div className="bg-blue-600 p-2 rounded-lg text-xs font-bold">K</div>
-              <div>
-                <p className="text-[10px] text-slate-500 font-medium uppercase tracking-wider">KBZ Pay</p>
-                <p className="text-sm font-mono font-semibold">09674000113</p>
+              <div className="bg-blue-600 p-2 rounded-lg text-xs font-bold text-white">K</div>
+              <div className="min-w-0">
+                <p className="text-[11px] text-slate-300 font-semibold uppercase tracking-wider">KBZ Pay</p>
+                <p className="text-base font-mono font-bold text-white tracking-wide">09674000113</p>
               </div>
             </div>
             <button 
               onClick={() => handleCopy('09674000113', 'kbz')}
-              className="p-2 hover:bg-white/10 rounded-lg transition-colors"
+              className="p-2 rounded-lg text-slate-300 hover:bg-white/10 hover:text-white transition-colors shrink-0"
               aria-label="Copy KBZ Pay phone number"
+              title="Copy KBZ Pay number"
             >
-              {copiedKbz ? <Check size={16} className="text-emerald-400" /> : <Hash size={16} className="text-slate-500" />}
+              {copiedKbz ? <Check size={16} className="text-emerald-400" /> : <Hash size={16} />}
             </button>
           </div>
 
           <div className="bg-white/5 rounded-2xl p-4 border border-white/10 flex items-center justify-between group">
             <div className="flex items-center gap-3">
               <div className="bg-yellow-500 p-2 rounded-lg text-xs font-bold text-slate-900">W</div>
-              <div>
-                <p className="text-[10px] text-slate-500 font-medium uppercase tracking-wider">Wave Pay</p>
-                <p className="text-sm font-mono font-semibold">09674000113</p>
+              <div className="min-w-0">
+                <p className="text-[11px] text-slate-300 font-semibold uppercase tracking-wider">Wave Pay</p>
+                <p className="text-base font-mono font-bold text-white tracking-wide">09674000113</p>
               </div>
             </div>
             <button 
               onClick={() => handleCopy('09674000113', 'wave')}
-              className="p-2 hover:bg-white/10 rounded-lg transition-colors"
+              className="p-2 rounded-lg text-slate-300 hover:bg-white/10 hover:text-white transition-colors shrink-0"
               aria-label="Copy Wave Pay phone number"
+              title="Copy Wave Pay number"
             >
-              {copiedWave ? <Check size={16} className="text-emerald-400" /> : <Hash size={16} className="text-slate-500" />}
+              {copiedWave ? <Check size={16} className="text-emerald-400" /> : <Hash size={16} />}
             </button>
           </div>
         </div>
