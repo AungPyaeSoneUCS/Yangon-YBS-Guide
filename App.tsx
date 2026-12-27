@@ -34,7 +34,10 @@ import {
   Bell,
   Clock,
   Bookmark,
-  Trash2,} from 'lucide-react';
+  Trash2,
+  Download,
+  Smartphone,
+  Check,} from 'lucide-react';
 import { fetchBusUpdates, fetchPredictions, timeAgo, UPDATE_TYPE_META, type BusUpdateType, type Prediction } from './busUpdates';
 import { postFeedback, fetchFeedback, FEEDBACK_TYPE_META, type FeedbackItem, type FeedbackType } from './feedback';
 import { getTripHistory, addTripHistory, removeTripHistoryItem, clearTripHistory, type TripHistoryItem } from './tripHistory';
@@ -585,9 +588,60 @@ const MobileBottomNav: React.FC = () => {
   );
 };
 
+interface BeforeInstallPromptEvent extends Event {
+  readonly platforms: string[];
+  readonly userChoice: Promise<{ outcome: 'accepted' | 'dismissed'; platform: string }>;
+  prompt(): Promise<void>;
+}
+
+const usePwaInstall = () => {
+  const deferredPrompt = useRef<BeforeInstallPromptEvent | null>(null);
+  const [canInstall, setCanInstall] = useState(false);
+  const [isInstalled, setIsInstalled] = useState(() => {
+    if (typeof window === 'undefined') return false;
+    const standalone = window.matchMedia?.('(display-mode: standalone)').matches;
+    const iosStandalone = (window.navigator as Navigator & { standalone?: boolean }).standalone === true;
+    return Boolean(standalone || iosStandalone);
+  });
+  const isIos = typeof navigator !== 'undefined' && /iPad|iPhone|iPod/.test(navigator.userAgent);
+
+  useEffect(() => {
+    const onBeforeInstallPrompt = (event: Event) => {
+      event.preventDefault();
+      deferredPrompt.current = event as BeforeInstallPromptEvent;
+      setCanInstall(true);
+    };
+    const onAppInstalled = () => {
+      deferredPrompt.current = null;
+      setCanInstall(false);
+      setIsInstalled(true);
+    };
+    window.addEventListener('beforeinstallprompt', onBeforeInstallPrompt);
+    window.addEventListener('appinstalled', onAppInstalled);
+    return () => {
+      window.removeEventListener('beforeinstallprompt', onBeforeInstallPrompt);
+      window.removeEventListener('appinstalled', onAppInstalled);
+    };
+  }, []);
+
+  const promptInstall = useCallback(async (): Promise<'accepted' | 'dismissed' | 'manual'> => {
+    const event = deferredPrompt.current;
+    if (!event) return 'manual';
+    await event.prompt();
+    const { outcome } = await event.userChoice;
+    deferredPrompt.current = null;
+    setCanInstall(false);
+    if (outcome === 'accepted') setIsInstalled(true);
+    return outcome;
+  }, []);
+
+  return { canInstall, isInstalled, isIos, promptInstall };
+};
+
 const Header: React.FC = () => {
   const navigate = useNavigate();
   const location = useLocation();
+  const { canInstall, isInstalled, promptInstall } = usePwaInstall();
   const navItems = [
     { id: '/', icon: Home, label: 'Home' },
     { id: '/routes', icon: Bus, label: 'Routes' },
@@ -628,9 +682,21 @@ const Header: React.FC = () => {
           })}
         </nav>
 
-        <button onClick={() => navigate('/settings')} className="ui-btn-icon grid h-10 w-10 place-items-center" aria-label="Settings" title="Settings">
-          <Settings size={19} />
-        </button>
+        <div className="flex items-center gap-2">
+          {canInstall && !isInstalled && (
+            <button
+              onClick={() => void promptInstall()}
+              className="ui-btn-icon grid h-10 w-10 place-items-center text-brand"
+              aria-label="Install YBS Guide app"
+              title="Install App"
+            >
+              <Download size={18} />
+            </button>
+          )}
+          <button onClick={() => navigate('/settings')} className="ui-btn-icon grid h-10 w-10 place-items-center" aria-label="Settings" title="Settings">
+            <Settings size={19} />
+          </button>
+        </div>
       </div>
     </header>
   );
@@ -2614,12 +2680,14 @@ const FindRoutePage: React.FC<{
 
 const SettingsPage: React.FC = () => {
   const navigate = useNavigate();
+  const { canInstall, isInstalled, isIos, promptInstall } = usePwaInstall();
+  const [showInstallHelp, setShowInstallHelp] = useState(false);
   const [status, setStatus] = useState<'idle' | 'updating' | 'done'>('idle');
   const [cacheInfo, setCacheInfo] = useState<{ size: string; age: string } | null>(null);
   const [feedbackOpen, setFeedbackOpen] = useState(false);
   
   // Phone Copy State များ
-  const [copiedKpay, setCopiedKpay] = useState(false);
+  const [copiedKbz, setCopiedKbz] = useState(false);
   const [copiedWave, setCopiedWave] = useState(false);
 
   useEffect(() => {
@@ -2670,16 +2738,16 @@ const SettingsPage: React.FC = () => {
   };
 
   // Phone Copy လုပ်ဆောင်ချက်
-  const handleCopy = (text: string, type: 'kpay' | 'wave') => {
+  const handleCopy = (text: string, type: 'kbz' | 'wave') => {
     navigator.clipboard.writeText(text).then(() => {
-      if (type === 'kpay') {
-        setCopiedKpay(true);
-        setTimeout(() => setCopiedKpay(false), 2000);
+      if (type === 'kbz') {
+        setCopiedKbz(true);
+        setTimeout(() => setCopiedKbz(false), 2000);
       } else {
         setCopiedWave(true);
         setTimeout(() => setCopiedWave(false), 2000);
       }
-    });
+    }).catch(() => {});
   };
 
   return (
@@ -2695,6 +2763,55 @@ const SettingsPage: React.FC = () => {
           </div>
         </div>
       </section>
+
+      {/* PWA Install Card */}
+      <div className="ui-card p-6 bg-white rounded-2xl shadow-sm border border-slate-100">
+        <div className="flex items-start gap-4">
+          <div className="bg-brand-light p-3 rounded-xl text-brand shrink-0">
+            <Smartphone size={20} />
+          </div>
+          <div className="min-w-0 flex-1">
+            <div className="flex flex-wrap items-center gap-2">
+              <h3 className="font-semibold text-slate-900">Install App</h3>
+              {isInstalled && (
+                <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2 py-0.5 text-[11px] font-semibold text-emerald-700">
+                  <CheckCircle2 size={12} /> Installed
+                </span>
+              )}
+            </div>
+            <p className="text-sm text-slate-500 mt-0.5">
+              YBS Guide ကို Home Screen မှာ App အဖြစ် ထည့်သွင်းပြီး အော့ဖ်လိုင်းလည်း သုံးနိုင်ပါသည်။
+            </p>
+            {!isInstalled && (
+              <div className="mt-4 flex flex-wrap gap-2">
+                {canInstall ? (
+                  <button
+                    onClick={() => void promptInstall()}
+                    className="inline-flex items-center gap-2 rounded-xl bg-slate-900 px-4 py-2.5 text-sm font-semibold text-white hover:bg-slate-800 active:scale-[0.98] transition-all"
+                  >
+                    <Download size={16} /> Install YBS Guide
+                  </button>
+                ) : (
+                  <button
+                    onClick={() => setShowInstallHelp(value => !value)}
+                    className="inline-flex items-center gap-2 rounded-xl bg-slate-900 px-4 py-2.5 text-sm font-semibold text-white hover:bg-slate-800 active:scale-[0.98] transition-all"
+                  >
+                    <Info size={16} /> {showInstallHelp ? 'Hide Instructions' : 'How to Install'}
+                  </button>
+                )}
+              </div>
+            )}
+            {(showInstallHelp || isIos) && !isInstalled && (
+              <div className="mt-4 rounded-xl bg-slate-50 border border-slate-100 p-4 space-y-2 text-xs text-slate-600 leading-relaxed">
+                <p className="font-semibold text-slate-800">Install on your device</p>
+                <p><strong>Android (Chrome):</strong> Tap the ⋮ menu → “Install app” or “Add to Home screen”.</p>
+                <p><strong>iPhone / iPad (Safari):</strong> Tap the Share button → “Add to Home Screen”.</p>
+                <p><strong>Desktop (Chrome / Edge):</strong> Click the install icon in the address bar.</p>
+              </div>
+            )}
+          </div>
+        </div>
+      </div>
 
       {/* 1. App Data Sync / Update Card (အပေါ်က Function အတွက် UI ကတ်ပြား) */}
       <div className="ui-card p-6 bg-white rounded-2xl shadow-sm border border-slate-100">
@@ -2881,15 +2998,16 @@ const SettingsPage: React.FC = () => {
             <div className="flex items-center gap-3">
               <div className="bg-blue-600 p-2 rounded-lg text-xs font-bold">K</div>
               <div>
-                <p className="text-[10px] text-slate-500 font-medium uppercase tracking-wider">Kpay</p>
-                <p className="text-sm font-mono font-semibold">09446941632</p>
+                <p className="text-[10px] text-slate-500 font-medium uppercase tracking-wider">KBZ Pay</p>
+                <p className="text-sm font-mono font-semibold">09674000113</p>
               </div>
             </div>
             <button 
-              onClick={() => handleCopy('09446941632', 'kpay')}
+              onClick={() => handleCopy('09674000113', 'kbz')}
               className="p-2 hover:bg-white/10 rounded-lg transition-colors"
+              aria-label="Copy KBZ Pay phone number"
             >
-              {copiedKpay ? <CheckCircle2 size={16} className="text-emerald-400" /> : <Hash size={16} className="text-slate-500" />}
+              {copiedKbz ? <Check size={16} className="text-emerald-400" /> : <Hash size={16} className="text-slate-500" />}
             </button>
           </div>
 
@@ -2897,15 +3015,16 @@ const SettingsPage: React.FC = () => {
             <div className="flex items-center gap-3">
               <div className="bg-yellow-500 p-2 rounded-lg text-xs font-bold text-slate-900">W</div>
               <div>
-                <p className="text-[10px] text-slate-500 font-medium uppercase tracking-wider">Wave Money</p>
-                <p className="text-sm font-mono font-semibold">09758430371</p>
+                <p className="text-[10px] text-slate-500 font-medium uppercase tracking-wider">Wave Pay</p>
+                <p className="text-sm font-mono font-semibold">09674000113</p>
               </div>
             </div>
             <button 
-              onClick={() => handleCopy('09758430371', 'wave')}
+              onClick={() => handleCopy('09674000113', 'wave')}
               className="p-2 hover:bg-white/10 rounded-lg transition-colors"
+              aria-label="Copy Wave Pay phone number"
             >
-              {copiedWave ? <CheckCircle2 size={16} className="text-emerald-400" /> : <Hash size={16} className="text-slate-500" />}
+              {copiedWave ? <Check size={16} className="text-emerald-400" /> : <Hash size={16} className="text-slate-500" />}
             </button>
           </div>
         </div>

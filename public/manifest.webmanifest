@@ -1,0 +1,49 @@
+{
+  "id": "/",
+  "name": "YBS Guide - Yangon Bus Route Guide",
+  "short_name": "YBS Guide",
+  "description": "Yangon YBS bus route guide with stops, trip planning, interactive maps, and offline-friendly access.",
+  "lang": "en",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui", "browser"],
+  "orientation": "portrait-primary",
+  "background_color": "#f6f7fb",
+  "theme_color": "#0f172a",
+  "categories": ["travel", "navigation", "utilities"],
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Find Route",
+      "short_name": "Find Route",
+      "description": "Plan a trip between Yangon bus stops",
+      "url": "/find-route"
+    },
+    {
+      "name": "Routes",
+      "short_name": "Routes",
+      "description": "Browse YBS bus routes",
+      "url": "/routes"
+    }
+  ]
+}

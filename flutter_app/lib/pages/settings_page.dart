@@ -1359,9 +1359,9 @@ class _DonationSection extends StatelessWidget {
               ),
             ),
             const SizedBox(height: 16),
-            _payRow(context, 'Kpay', '09446941632', 'Acc = Hmwe Kyu Kyu'),
+            _payRow(context, 'KBZ Pay', '09674000113', null),
             const SizedBox(height: 8),
-            _payRow(context, 'Wave Pay', '09758430371', 'Acc = AungPyaeSoneUCS'),
+            _payRow(context, 'Wave Pay', '09674000113', 'Acc = AungPyaeSoneUCS'),
           ],
         ),
       ),
@@ -1371,9 +1371,9 @@ class _DonationSection extends StatelessWidget {
   Widget _payRow(
     BuildContext context,
     String label,
-    String number,
-    String accountName,
-  ) {
+    String number, [
+    String? accountName,
+  ]) {
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
@@ -1402,14 +1402,16 @@ class _DonationSection extends StatelessWidget {
                     fontWeight: FontWeight.w600,
                   ),
                 ),
-                const SizedBox(height: 2),
-                Text(
-                  accountName,
-                  style: const TextStyle(
-                    color: AppColors.slate400,
-                    fontSize: 12,
+                if (accountName != null) ...[
+                  const SizedBox(height: 2),
+                  Text(
+                    accountName,
+                    style: const TextStyle(
+                      color: AppColors.slate400,
+                      fontSize: 12,
+                    ),
                   ),
-                ),
+                ],
               ],
             ),
           ),
