@@ -1,4 +1,4 @@
-# YBS AI — Flutter V3
+# YBS Guide — Flutter V3
 
 The Flutter application provides the same core Yangon YBS experience as the web app: offline-first route search, Burmese and English stop lookup, trip planning, OpenStreetMap maps, favorites, feedback, and arrival alerts.
 

@@ -1,4 +1,4 @@
-# Yangon YBS AI 🚌
+# Yangon YBS Guide 🚌
 
 A comprehensive bus route guide application for Yangon, Myanmar, featuring interactive maps, an AI-powered route assistant, real-time user updates, and offline functionality.
 
@@ -179,7 +179,7 @@ yangon-ybs-guide/
 ├── feedback.ts                  # Feedback client helpers
 ├── notifications.ts             # Notifications client helpers
 ├── tripHistory.ts               # Offline trip history helpers
-├── telegramAlert.ts             # Telegram alert integration
+├── userIdentity.ts              # Anonymous local user identifier
 ├── vite.config.ts               # Vite configuration
 ├── package.json
 ├── vercel.json
@@ -198,10 +198,6 @@ TURSO_AUTH_TOKEN=your-auth-token
 
 # Gemini AI (optional, for assistant)
 GEMINI_API_KEY=your-gemini-api-key
-
-# Telegram Bot (optional, for alerts)
-TELEGRAM_BOT_TOKEN=your-bot-token
-TELEGRAM_WEBHOOK_SECRET=your-webhook-secret
 
 # Admin dashboard
 ADMIN_PASSWORD=change-me

@@ -74,7 +74,7 @@ void onStart(ServiceInstance service) async {
 
     await service.setAsForegroundService();
     service.setForegroundNotificationInfo(
-      title: 'YBS AI သတိပေး အလုပ်လုပ်နေသည်',
+      title: 'YBS Guide သတိပေး အလုပ်လုပ်နေသည်',
       content:
           'မှတ်တိုင်အနီးရောက်လျှင် အလိုအလျောက် သတိပေးပါမည်',
     );
@@ -161,7 +161,7 @@ void onStart(ServiceInstance service) async {
     try {
       await plugin.show(
         notificationIdFor('${preAlert ? 'prearrival' : 'arrival'}:$stopName'),
-        'YBS AI',
+        'YBS Guide',
         body,
         NotificationDetails(
           android: AndroidNotificationDetails(
@@ -229,7 +229,7 @@ void onStart(ServiceInstance service) async {
     try {
       await plugin.show(
         notificationIdFor('tripnext:$stopName'),
-        'YBS AI',
+        'YBS Guide',
         body,
         NotificationDetails(
           android: AndroidNotificationDetails(
@@ -266,7 +266,7 @@ void onStart(ServiceInstance service) async {
   void restoreAlertNotification() {
     if (service is AndroidServiceInstance) {
       service.setForegroundNotificationInfo(
-        title: 'YBS AI သတိပေး အလုပ်လုပ်နေသည်',
+        title: 'YBS Guide သတိပေး အလုပ်လုပ်နေသည်',
         content: 'မှတ်တိုင်အနီးရောက်လျှင် အလိုအလျောက် သတိပေးပါမည်',
       );
     }
@@ -369,7 +369,7 @@ void onStart(ServiceInstance service) async {
       final remaining = stops.length - index;
       final meters = (dKm * 1000).round();
       service.setForegroundNotificationInfo(
-        title: 'YBS AI ခရီးသွားနေသည်',
+        title: 'YBS Guide ခရီးသွားနေသည်',
         content:
             'နောက် မှတ်တိုင်: ${target['name']?.toString() ?? ''} • ကျန် $remaining မှတ်တိုင် • ~$meters m',
       );
@@ -604,7 +604,7 @@ Future<void> initBackgroundAlertService() async {
       autoStartOnBoot: false,
       isForegroundMode: true,
       notificationChannelId: 'ybs_bg',
-      initialNotificationTitle: 'YBS AI',
+      initialNotificationTitle: 'YBS Guide',
       initialNotificationContent: 'သတိပေး ဝန်ဆောင်မှု အလုပ်လုပ်နေသည်',
       foregroundServiceNotificationId: 888,
     ),

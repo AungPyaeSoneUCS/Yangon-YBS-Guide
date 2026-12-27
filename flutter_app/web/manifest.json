@@ -1,6 +1,6 @@
 {
-    "name": "ybs_guide",
-    "short_name": "ybs_guide",
+    "name": "YBS Guide",
+    "short_name": "YBS Guide",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0175C2",

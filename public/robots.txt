@@ -3,4 +3,3 @@ Allow: /
 Disallow: /api/
 Disallow: /admin
 
-Sitemap: https://ybs-ai.arkaryan.net/sitemap.xml

@@ -76,7 +76,7 @@ def add_phone_base(draw: ImageDraw.ImageDraw, title: str, subtitle: str):
     rounded(draw, (150, 340, 222, 412), 18, NAVY)
     icon = bus_icon(72)
     draw._image.paste(icon, (150, 340), icon)
-    draw.text((244, 353), "YBS AI", font=font(27, bold=True, english=True), fill=NAVY)
+    draw.text((244, 353), "YBS Guide", font=font(27, bold=True, english=True), fill=NAVY)
     rounded(draw, (380, 358, 470, 397), 12, SLATE_100)
     draw.text((400, 363), "3.3.4", font=font(17, english=True), fill=SLATE_500)
     draw.line((150, 440, 930, 440), fill="#E2E8F0", width=2)
@@ -158,7 +158,7 @@ def draw_offline_content(d):
 def add_bottom_note(d):
     rounded(d, (150, 1580, 930, 1740), 24, SLATE_100)
     centered(d, (540, 1630), "ရန်ကုန်သွားလာရေးအတွက် ရိုးရှင်းသောအကူအညီ", font(25, bold=True), NAVY)
-    centered(d, (540, 1688), "YBS AI · Yangon YBS Guide", font(19, english=True), SLATE_500)
+    centered(d, (540, 1688), "YBS Guide · Yangon YBS Guide", font(19, english=True), SLATE_500)
 
 
 def make_mockup(filename: str, title: str, subtitle: str, content_fn):
@@ -183,7 +183,7 @@ def make_feature_graphic():
     rounded(d, (62, 110, 250, 298), 36, AMBER)
     icon = bus_icon(188, bus=WHITE)
     img.paste(icon, (62, 110), icon)
-    d.text((300, 100), "YBS AI", font=font(78, bold=True, english=True), fill=WHITE)
+    d.text((300, 100), "YBS Guide", font=font(78, bold=True, english=True), fill=WHITE)
     d.text((305, 215), "ရန်ကုန် YBS လမ်းကြောင်းအကူအညီ", font=font(33, bold=True), fill=AMBER_LIGHT)
     d.text((305, 285), "Route search · Assistant · Offline guide", font=font(25, english=True), fill="#CBD5E1")
     rounded(d, (305, 350, 710, 420), 18, "#1E293B")

@@ -17,7 +17,7 @@ Prepared for Yangon YBS Guide V3 (`net.arkaryan.ybs_guide`, version `3.3.4+9`).
 
 ## App-specific facts to keep consistent
 
-- Product name: YBS AI / Yangon YBS Guide.
+- Product name: YBS Guide / Yangon YBS Guide.
 - Package: `net.arkaryan.ybs_guide`.
 - Current release: `3.3.4+9`.
 - Light theme only; the former theme switch is intentionally removed.

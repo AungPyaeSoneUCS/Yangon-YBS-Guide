@@ -21,12 +21,12 @@ Future<bool> showLocationDisclosure(
             children: [
               Text(
                 background
-                    ? 'YBS AI collects and uses your precise device location while the app is in use, in the background, or when the screen is off.\n\n'
+                    ? 'YBS Guide collects and uses your precise device location while the app is in use, in the background, or when the screen is off.\n\n'
                           'Why: to calculate your distance from the selected bus stop and send an Arrival Alert when you are nearby.\n\n'
                           'How: location is processed on your device for distance and alert calculations. Background location is used only while you have explicitly enabled Arrival Alert and stops when the alert is cleared or completed.\n\n'
                           'Sharing: GPS coordinates are not sent to our API, sold, or shared with third parties.\n\n'
                           'မြန်မာ: Arrival Alert ဖွင့်ထားချိန်တွင် app နောက်ကွယ်နှင့် screen ပိတ်ထားချိန်၌ မှတ်တိုင်နီးကပ်မှုတွက်ချက်ရန် location ကို အသုံးပြုပါသည်။ GPS ကို server သို့ မပို့ပါ၊ မရောင်းပါ၊ third party နှင့် မမျှဝေပါ။'
-                    : 'YBS AI collects and uses your precise device location when you choose Near Me, map picking, live tracking, route search, or walking directions.\n\n'
+                    : 'YBS Guide collects and uses your precise device location when you choose Near Me, map picking, live tracking, route search, or walking directions.\n\n'
                           'Why: to find nearby bus stops, show your position on a map, calculate route distance, and provide walking directions.\n\n'
                           'How: location is processed on your device for nearby-stop, map, route, and distance calculations.\n\n'
                           'Sharing: GPS coordinates are not sent to our API, sold, or shared with third parties.\n\n'

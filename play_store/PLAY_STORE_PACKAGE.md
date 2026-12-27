@@ -4,8 +4,8 @@
 
 | Field | Ready-to-use value |
 |---|---|
-| App name | **YBS AI - Yangon Bus Guide** |
-| In-app label | **YBS AI** |
+| App name | **YBS Guide - Yangon Bus Guide** |
+| In-app label | **YBS Guide** |
 | Package name | `net.arkaryan.ybs_guide` |
 | Current release | `3.3.4` (`versionCode 9`) |
 | App type | App, not a game |
@@ -14,7 +14,7 @@
 | Ads declaration | **No ads** — confirm this remains true in the production build |
 | Login requirement | No login required |
 | Privacy policy URL | `https://YOUR-DOMAIN.example/privacy` — replace with a live HTTPS URL before submission |
-| Support email | `info@arkaryan.net` — confirm that this inbox is monitored |
+| Support email | `aungpyaesone.ucsm@gmail.com` — confirm that this inbox is monitored |
 | Developer relationship note | Independent Yangon YBS guide; not an official YRTC/Yangon Bus Service app |
 
 The package name is already established as `net.arkaryan.ybs_guide`; do not change it after creating the Play Console app. The production upload must use a properly signed AAB and Play App Signing/upload-key configuration.
@@ -23,7 +23,7 @@ The package name is already established as `net.arkaryan.ybs_guide`; do not chan
 
 ### App title
 
-**YBS AI - Yangon Bus Guide**
+**YBS Guide - Yangon Bus Guide**
 
 ### Short description
 
@@ -31,9 +31,9 @@ The package name is already established as `net.arkaryan.ybs_guide`; do not chan
 
 ### Full description
 
-ရန်ကုန်မြို့တွင်း YBS စီးနင်းသွားလာရာမှာ လမ်းကြောင်းရှာရန်၊ မှတ်တိုင်များကြည့်ရန်နှင့် ပြောင်းစီးရမည့်အချက်များကို နားလည်လွယ်အောင် ကြည့်ရှုရန် YBS AI ကို အသုံးပြုနိုင်ပါသည်။
+ရန်ကုန်မြို့တွင်း YBS စီးနင်းသွားလာရာမှာ လမ်းကြောင်းရှာရန်၊ မှတ်တိုင်များကြည့်ရန်နှင့် ပြောင်းစီးရမည့်အချက်များကို နားလည်လွယ်အောင် ကြည့်ရှုရန် YBS Guide ကို အသုံးပြုနိုင်ပါသည်။
 
-YBS AI သည် အောက်ပါအကူအညီများကို ပေးပါသည်။
+YBS Guide သည် အောက်ပါအကူအညီများကို ပေးပါသည်။
 
 • စတင်မှတ်တိုင်နှင့် ဆင်းမည့်မှတ်တိုင်ကို ရွေးချယ်ပြီး YBS လမ်းကြောင်းရှာခြင်း
 • တိုက်ရိုက်လိုင်းများနှင့် ပြောင်းစီးရမည့် လမ်းကြောင်းများကို ကြည့်ခြင်း
@@ -47,11 +47,11 @@ YBS AI သည် အောက်ပါအကူအညီများကို �
 
 **Privacy နှင့် permission**
 
-Near Me၊ map location၊ live tracking သို့မဟုတ် arrival alert ကို သင်ရွေးချယ်သည့်အခါမှသာ location permission ကို အသုံးပြုပါသည်။ Arrival alert ဖွင့်ထားချိန်တွင် background location နှင့် notification permission လိုအပ်နိုင်ပါသည်။ Route search အတွက် route data ကို device ထဲတွင် သိမ်းဆည်းထားသဖြင့် offline အခြေအနေတွင်လည်း အခြေခံရှာဖွေမှုကို ဆက်သုံးနိုင်ပါသည်။ YBS AI သည် microphone recording ကို local assistant အတွက် မသုံးပါ။ အသေးစိတ်ကို Privacy Policy တွင် ဖတ်ရှုပါ။
+Near Me၊ map location၊ live tracking သို့မဟုတ် arrival alert ကို သင်ရွေးချယ်သည့်အခါမှသာ location permission ကို အသုံးပြုပါသည်။ Arrival alert ဖွင့်ထားချိန်တွင် background location နှင့် notification permission လိုအပ်နိုင်ပါသည်။ Route search အတွက် route data ကို device ထဲတွင် သိမ်းဆည်းထားသဖြင့် offline အခြေအနေတွင်လည်း အခြေခံရှာဖွေမှုကို ဆက်သုံးနိုင်ပါသည်။ YBS Guide သည် microphone recording ကို local assistant အတွက် မသုံးပါ။ အသေးစိတ်ကို Privacy Policy တွင် ဖတ်ရှုပါ။
 
 Live ETA နှင့် bus position များသည် network နှင့် ရရှိနိုင်သော service data အပေါ် မူတည်ပါသည်။ အချိန်မှန်မှုကို အာမမခံပါ။ ခရီးထွက်ရာတွင် လမ်းအခြေအနေ၊ ယာဉ်ကြောနှင့် operator ပြောင်းလဲမှုများကိုလည်း ထည့်သွင်းစဉ်းစားပါ။
 
-YBS AI သည် Yangon YBS အချက်အလက်များကို အသုံးပြုသည့် independent guide ဖြစ်ပြီး YRTC၊ Yangon Bus Service သို့မဟုတ် အခြားသယ်ယူပို့ဆောင်ရေးအဖွဲ့အစည်းတစ်ခု၏ official app မဟုတ်ပါ။
+YBS Guide သည် Yangon YBS အချက်အလက်များကို အသုံးပြုသည့် independent guide ဖြစ်ပြီး YRTC၊ Yangon Bus Service သို့မဟုတ် အခြားသယ်ယူပို့ဆောင်ရေးအဖွဲ့အစည်းတစ်ခု၏ official app မဟုတ်ပါ။
 
 ### Burmese release notes — version 3.3.4
 
@@ -61,7 +61,7 @@ Assistant chat စာရိုက်ရန်နေရာကို ပြန်�
 
 ### App title
 
-**YBS AI - Yangon Bus Guide**
+**YBS Guide - Yangon Bus Guide**
 
 ### Short description
 
@@ -69,9 +69,9 @@ Assistant chat စာရိုက်ရန်နေရာကို ပြန်�
 
 ### Full description
 
-YBS AI helps you find Yangon YBS bus routes, stops, transfers, and trip details in a simple interface designed for everyday travel.
+YBS Guide helps you find Yangon YBS bus routes, stops, transfers, and trip details in a simple interface designed for everyday travel.
 
-With YBS AI, you can:
+With YBS Guide, you can:
 
 • Search for a route between a starting stop and a destination stop.
 • Compare direct routes and routes that require transfers.
@@ -85,11 +85,11 @@ With YBS AI, you can:
 
 **Privacy and permissions**
 
-Location permission is used only when you choose Near Me, map location, live tracking, or an arrival alert. Background location and notification permission may be required while an arrival alert is explicitly enabled. Route data is stored on the device so basic route search can continue offline. YBS AI does not use microphone recording for the local assistant. See the Privacy Policy for details.
+Location permission is used only when you choose Near Me, map location, live tracking, or an arrival alert. Background location and notification permission may be required while an arrival alert is explicitly enabled. Route data is stored on the device so basic route search can continue offline. YBS Guide does not use microphone recording for the local assistant. See the Privacy Policy for details.
 
 Live ETA and bus-position information depends on network connectivity and available service data; accuracy and availability are not guaranteed. Please also consider traffic, road conditions, and operator changes when travelling.
 
-YBS AI is an independent Yangon YBS guide and is not an official app of YRTC, Yangon Bus Service, or another transport authority.
+YBS Guide is an independent Yangon YBS guide and is not an official app of YRTC, Yangon Bus Service, or another transport authority.
 
 ### English release notes — version 3.3.4
 

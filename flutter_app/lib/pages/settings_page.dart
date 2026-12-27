@@ -86,7 +86,7 @@ class SettingsPage extends StatelessWidget {
       Icons.favorite,
       AppColors.rose,
       'Support This Project',
-      'YBS AI ကို ဆက်လက်ဖွံ့ဖြိုးရန် ကူညီပါ',
+      'YBS Guide ကို ဆက်လက်ဖွံ့ဖြိုးရန် ကူညီပါ',
       const _DonationSection(),
     ),
   ];
@@ -542,17 +542,17 @@ class _NotifSetupSection extends StatelessWidget {
             _step(
               1,
               'Battery (ဘက်ထရီ) သတိပေးချက်',
-              'Settings → Battery → Battery optimization သို့သွားပါ။ "YBS AI" ကို ရှာပြီး "Don\'t optimize" (သို့မဟုတ် "Unrestricted") ဟု သတ်မှတ်ပါ။',
+              'Settings → Battery → Battery optimization သို့သွားပါ။ "YBS Guide" ကို ရှာပြီး "Don\'t optimize" (သို့မဟုတ် "Unrestricted") ဟု သတ်မှတ်ပါ။',
             ),
             _step(
               2,
               'Notification (အကြောင်းကြားချက်) ခွင့်ပြု',
-              'Settings → Apps → YBS AI → Notifications သို့သွားပါ။ "Show notifications" ကို ဖွင့်ပါ။ "Arrival Alerts" channel ကို "Important" သို့မဟုတ် "Urgent" သတ်မှတ်ပါ.',
+              'Settings → Apps → YBS Guide → Notifications သို့သွားပါ။ "Show notifications" ကို ဖွင့်ပါ။ "Arrival Alerts" channel ကို "Important" သို့မဟုတ် "Urgent" သတ်မှတ်ပါ.',
             ),
             _step(
               3,
               'Background data (ဒေတာ) ခွင့်ပြု',
-              'Settings → Apps → YBS AI → Mobile data သို့သွားပါ။ "Allow background data" ကို ဖွင့်ပါ သို့မဟုတ် "Data usage while Data saver is on" ကို ခွင့်ပြုပါ။',
+              'Settings → Apps → YBS Guide → Mobile data သို့သွားပါ။ "Allow background data" ကို ဖွင့်ပါ သို့မဟုတ် "Data usage while Data saver is on" ကို ခွင့်ပြုပါ။',
             ),
             const SizedBox(height: 14),
             Container(
@@ -1012,19 +1012,18 @@ class _TeamConditionsSection extends StatelessWidget {
                   Icons.groups,
                   AppColors.violet,
                   'အဖွဲ့အစည်း',
-                  'YBS AI ကို ဖန်တီးသူများ',
+                  'YBS Guide ကို ဖန်တီးသူများ',
                 ),
                 const SizedBox(height: 16),
-                _kv('Founder & Developer', 'Arkar Yan'),
-                _kv('Design', 'YBS AI Team'),
-                _kv('Contact', 'info@arkaryan.net'),
-                _link('Website', 'https://www.arkaryan.net/'),
+                _kv('Founder & Developer', 'AungPyaeSoneUCS'),
+                _kv('Design', 'YBS Guide Team'),
+                _kv('Contact', 'aungpyaesone.ucsm@gmail.com'),
                 _link('TikTok', 'https://www.tiktok.com/@ybs.ai.mm'),
                 const SizedBox(height: 14),
                 const Divider(),
                 const SizedBox(height: 14),
                 const Text(
-                  'YBS AI Team သည် ရန်ကုန်မြို့တော် အများပြည်သူ၏ ကားလိုင်းသုံးစွဲအတွက် '
+                  'YBS Guide Team သည် ရန်ကုန်မြို့တော် အများပြည်သူ၏ ကားလိုင်းသုံးစွဲအတွက် '
                   'လွယ်ကူပြီး အဆင်ပြေသော ဝန်ဆောင်မှုတစ်ခုကို ပံ့ပိုးပေးရန် ရည်မှန်းထားပါသည်။',
                   style: TextStyle(fontSize: 13, color: AppColors.slate600),
                 ),
@@ -1105,15 +1104,14 @@ class _AboutSection extends StatelessWidget {
               Icons.info_outline,
               AppColors.primary,
               'About Software',
-              'YBS AI အကြောင်း',
+              'YBS Guide အကြောင်း',
             ),
             const SizedBox(height: 16),
-            _kv('App Name', 'YBS AI'),
+            _kv('App Name', 'YBS Guide'),
             _kv('Version', AppConfig.appVersion),
             _kv('Platform', 'Flutter (Android / iOS / Web)'),
-            _kv('Developer', 'Arkar Yan'),
-            _kv('Contact', 'info@arkaryan.net'),
-            _link('Website', 'https://www.arkaryan.net/'),
+            _kv('Developer', 'AungPyaeSoneUCS'),
+            _kv('Contact', 'aungpyaesone.ucsm@gmail.com'),
             _link('Facebook', 'https://www.facebook.com/share/1d9kEym9Wq/'),
             _link('TikTok', 'https://www.tiktok.com/@ybs.ai.mm'),
             const SizedBox(height: 14),
@@ -1135,7 +1133,7 @@ class _AboutSection extends StatelessWidget {
             const Divider(),
             const SizedBox(height: 14),
             const Text(
-              'YBS AI သည် ရန်ကုန်မြို့ရှိ အများပြည်သူ ကားလိုင်းများကို လမ်းကြောင်းရှာဖွေခြင်း၊ '
+              'YBS Guide သည် ရန်ကုန်မြို့ရှိ အများပြည်သူ ကားလိုင်းများကို လမ်းကြောင်းရှာဖွေခြင်း၊ '
               'မြေပုံကြည့်ရှုခြင်း၊ အချိန်နှင့်အလိုက် ကားရောက်မည့်ခန့်မှန်းချက်နှင့် သတိပေးစနစ်များ ပါဝင်သော '
               'အခမဲ့ ဝန်ဆောင်မှု ဖြစ်ပါသည်။',
               style: TextStyle(fontSize: 13, color: AppColors.slate600),
@@ -1188,7 +1186,7 @@ class _PrivacySection extends StatelessWidget {
               'App သည် API/server သို့ မည်သည့်အချက်အလက်မှ မပို့ပါ — လုပ်ဆောင်ချက်အားလုံး ဖုန်းထဲတွင်သာ (offline) လုပ်ဆောင်ပါသည်။',
             ),
             _privacy(
-              'ကိုယ်ရေးအချက်အလက်များကို မရောင်းချပါ။ မေးမြန်းရန် info@arkaryan.net သို့ ဆက်သွယ်နိုင်ပါသည်။',
+              'ကိုယ်ရေးအချက်အလက်များကို မရောင်းချပါ။ မေးမြန်းရန် aungpyaesone.ucsm@gmail.com သို့ ဆက်သွယ်နိုင်ပါသည်။',
             ),
             const SizedBox(height: 14),
             const Divider(),
@@ -1353,7 +1351,7 @@ class _DonationSection extends StatelessWidget {
             ),
             const SizedBox(height: 16),
             const Text(
-              'Ads မပါတာမို့ Developer ကို ကော်ဖီတစ်ခွက် ဝယ်တိုက်မလား ☕ YBS AI App ကို အမြဲတမ်း အခမဲ့ သုံးနိုင်အောင်နဲ့ Server စရိတ်တွေအတွက် မိမိတတ်နိုင်သမျှ ပါဝင်ကူညီနိုင်ပါတယ်ခင်ဗျာ။',
+              'Ads မပါတာမို့ Developer ကို ကော်ဖီတစ်ခွက် ဝယ်တိုက်မလား ☕ YBS Guide App ကို အမြဲတမ်း အခမဲ့ သုံးနိုင်အောင်နဲ့ Server စရိတ်တွေအတွက် မိမိတတ်နိုင်သမျှ ပါဝင်ကူညီနိုင်ပါတယ်ခင်ဗျာ။',
               style: TextStyle(
                 color: AppColors.slate300,
                 fontSize: 13,
@@ -1363,7 +1361,7 @@ class _DonationSection extends StatelessWidget {
             const SizedBox(height: 16),
             _payRow(context, 'Kpay', '09446941632', 'Acc = Hmwe Kyu Kyu'),
             const SizedBox(height: 8),
-            _payRow(context, 'Wave Pay', '09758430371', 'Acc = Arkar Yan'),
+            _payRow(context, 'Wave Pay', '09758430371', 'Acc = AungPyaeSoneUCS'),
           ],
         ),
       ),

@@ -15,7 +15,7 @@ Future<void> showTripOverlay() async {
     width: WindowSize.matchParent,
     alignment: OverlayAlignment.topCenter,
     flag: OverlayFlag.defaultFlag,
-    overlayTitle: 'YBS AI ခရီးသွားနေသည်',
+    overlayTitle: 'YBS Guide ခရီးသွားနေသည်',
     overlayContent: 'နောက် မှတ်တိုင် အချက်အလက် ပြသနေသည်',
     enableDrag: true,
     positionGravity: PositionGravity.auto,

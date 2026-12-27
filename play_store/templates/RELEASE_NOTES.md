@@ -1,4 +1,4 @@
-# Play Console release notes — YBS AI 3.3.4
+# Play Console release notes — YBS Guide 3.3.4
 
 ## Burmese
 

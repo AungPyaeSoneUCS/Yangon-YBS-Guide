@@ -133,7 +133,7 @@ class NotifyService {
     try {
       await _plugin.show(
         notificationIdFor('arrival:$message'),
-        'YBS AI',
+        'YBS Guide',
         message,
         NotificationDetails(
           android: AndroidNotificationDetails(

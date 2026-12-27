@@ -1,4 +1,4 @@
-# YBS AI Play Store deliverables
+# YBS Guide Play Store deliverables
 
 ဒီ folder သည် Yangon YBS Guide V3 ၏ Play Store store-listing preparation package ဖြစ်ပါသည်။ Listing copy ကို `PLAY_STORE_PACKAGE.md` မှ copy/paste လုပ်နိုင်ပြီး၊ fields ကို `templates/STORE_LISTING_FIELDS.csv` မှ ကြည့်နိုင်ပါသည်။ Data Safety declaration သည် `templates/DATA_SAFETY_FORM_DRAFT.csv` တွင် draft အဖြစ်ပါရှိသည်။ Final production build ၏ actual SDK/backend data flow နှင့် developer ကိုယ်တိုင် ပြန်လည်အတည်ပြုရန်လိုပါသည်။
 

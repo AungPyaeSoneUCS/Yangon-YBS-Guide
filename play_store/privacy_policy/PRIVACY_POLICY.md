@@ -1,8 +1,8 @@
-# YBS AI Privacy Policy
+# YBS Guide Privacy Policy
 
 **Last updated:** 1 October 2026
 
-YBS AI is a Yangon bus-route guide. This policy describes what the current application stores, what it sends over the network, and how users can control or delete local data.
+YBS Guide is a Yangon bus-route guide. This policy describes what the current application stores, what it sends over the network, and how users can control or delete local data.
 
 ## Data stored on the device
 
@@ -10,7 +10,7 @@ The application stores route and stop data locally so route search can continue 
 
 ## Location data
 
-Location permission is optional. Before requesting it, YBS AI shows an in-app disclosure and asks for the user's explicit consent. When the user selects Near Me, map picking, live tracking, walking directions, or an arrival alert, the application accesses and uses the device's precise location to find a nearby stop, display the user on a map, or calculate distance to the selected stop. The current implementation does not send GPS coordinates to the application API, sell them, or share them with third parties. Background location is requested only for an explicitly enabled arrival alert and the foreground service stops when the alert queue is cleared or completed.
+Location permission is optional. Before requesting it, YBS Guide shows an in-app disclosure and asks for the user's explicit consent. When the user selects Near Me, map picking, live tracking, walking directions, or an arrival alert, the application accesses and uses the device's precise location to find a nearby stop, display the user on a map, or calculate distance to the selected stop. The current implementation does not send GPS coordinates to the application API, sell them, or share them with third parties. Background location is requested only for an explicitly enabled arrival alert and the foreground service stops when the alert queue is cleared or completed.
 
 ## Network requests
 
@@ -22,11 +22,11 @@ If the user grants notification permission or enables an arrival alert, the appl
 
 ## User controls and deletion
 
-Favorites, saved trips, recent searches, cached route data, and an active alert can be removed from the application settings or by clearing the application storage from the operating-system settings. Users may contact **info@arkaryan.net** with privacy questions or deletion requests.
+Favorites, saved trips, recent searches, cached route data, and an active alert can be removed from the application settings or by clearing the application storage from the operating-system settings. Users may contact **aungpyaesone.ucsm@gmail.com** with privacy questions or deletion requests.
 
 ## Children and third parties
 
-YBS AI is a general public-transport utility. It does not knowingly sell personal information or use the local assistant to collect sensitive personal information. Third-party map tiles, operating-system location services, notification services, and the configured YBS API may process technical requests according to their own policies.
+YBS Guide is a general public-transport utility. It does not knowingly sell personal information or use the local assistant to collect sensitive personal information. Third-party map tiles, operating-system location services, notification services, and the configured YBS API may process technical requests according to their own policies.
 
 ## Changes
 

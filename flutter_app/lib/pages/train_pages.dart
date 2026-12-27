@@ -77,7 +77,7 @@ class _TransportModeChooserState extends State<TransportModeChooser> {
                   ),
                   const SizedBox(height: 18),
                   const Text(
-                    'YBS AI',
+                    'YBS Guide',
                     style: TextStyle(fontSize: 28, fontWeight: FontWeight.w800),
                   ),
                   const SizedBox(height: 8),
@@ -235,7 +235,7 @@ class _TrainShellState extends State<TrainShell> {
             Image.asset('assets/icons/logo.png', width: 30, height: 30),
             const SizedBox(width: 9),
             const Text(
-              'YBS AI · Train',
+              'YBS Guide · Train',
               style: TextStyle(fontSize: 16, fontWeight: FontWeight.w800),
             ),
           ],

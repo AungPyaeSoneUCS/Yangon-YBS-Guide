@@ -4,14 +4,7 @@ import { Routes, Route, useNavigate, useLocation, useParams } from 'react-router
 import { loadRoutesFromFiles, loadStopsFromRouteFiles, saveToLocalCache, loadFromLocalCache, clearLocalCache, CACHE_KEY, LocalCache } from './data_constants';
 import { Page, BusStop, BusRoute, BusStopDetailed, FavoriteTrip } from './types';
 import { db } from './db';
-import {
-  getUserId,
-  connectUrl,
-  getAlertStatus,
-  setAlert,
-  cancelAlert,
-  type AlertStatus,
-} from './telegramAlert';
+import { getUserId } from './userIdentity';
 import { 
 
   Bus, 
@@ -35,7 +28,6 @@ import {
   MessageSquare,
   Send,
   Sparkles,
-  Bot,
   User,
   ArrowRight,
   CheckCircle2,
@@ -601,81 +593,6 @@ const MobileBottomNav: React.FC = () => {
   );
 };
 
-const TelegramConnect: React.FC = () => {
-  const [open, setOpen] = useState(false);
-  const [status, setStatus] = useState<AlertStatus | null>(null);
-  const [busy, setBusy] = useState(false);
-  const [msg, setMsg] = useState('');
-  const userId = useMemo(() => getUserId(), []);
-
-  useEffect(() => {
-    if (!open) return;
-    getAlertStatus(userId)
-      .then((s) => setStatus(s))
-      .catch(() => setStatus({ linked: false, alert: null }));
-  }, [open, userId]);
-
-  return (
-    <>
-      <button onClick={() => setOpen(true)} className="ui-btn-ghost p-2 rounded-xl" title="Telegram ချိတ်ဆက်">
-        <Bot size={20} />
-      </button>
-
-      {open && (
-        <div className="fixed inset-0 z-[70] flex items-center justify-center p-4 bg-slate-900/40 backdrop-blur-sm" onClick={() => setOpen(false)}>
-          <div className="bg-white w-full max-w-md rounded-2xl p-5 space-y-4" onClick={(e) => e.stopPropagation()}>
-            <div className="flex items-center justify-between">
-              <h3 className="text-base font-semibold text-slate-900 flex items-center gap-2">
-                <Bot size={18} className="text-blue-600" /> Telegram ချိတ်ဆက်
-              </h3>
-              <button onClick={() => setOpen(false)} className="ui-btn-icon" aria-label="Close" title="Close"><X size={18} /></button>
-            </div>
-
-            <p className="text-sm text-slate-600">မှတ်တိုင် နီးကပ်လျှင် သတိပေးခံရန် သင့် Telegram ကို ချိတ်ဆက်ပါ။</p>
-
-            {status && status.alert ? (
-              <div className="bg-emerald-50 border border-emerald-100 rounded-xl p-3 text-sm text-emerald-700 space-y-2">
-                <p>🔔 <b>{status.alert.stopName}</b> မှတ်တိုင်သို့ ရောက်လျှင် သတိပေးပါမည်။</p>
-                <p className="text-xs text-emerald-600">Bot သို့ Live Location ပို့ပေးပါ။</p>
-                <button
-                  onClick={async () => { await cancelAlert(userId); setStatus((s) => (s ? { ...s, alert: null } : s)); setMsg('🚫 သတိပေးချက် ပယ်ဖျက်ပြီးပါပြီ။'); }}
-                  className="w-full ui-btn-ghost py-2 text-rose-600 border-rose-200 hover:bg-rose-50"
-                >သတိပေးချက် ပယ်ဖျက်မည်</button>
-              </div>
-            ) : status && status.linked ? (
-              <div className="bg-emerald-50 border border-emerald-100 rounded-xl p-3 text-sm text-emerald-700 space-y-1.5">
-                <p>✅ ချိတ်ဆက်ပြီးပါပြီ။ မှတ်တိုင်တစ်ခုချက် ဖွင့်ပြီး "သတိပေးပါ" ကို နှိပ်ပါ။</p>
-              </div>
-            ) : (
-              <div className="space-y-3">
-                <a
-                  href={connectUrl(userId)}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center justify-center gap-2 w-full py-2.5 px-4 bg-[#26A5E4] hover:bg-[#2297cc] text-white font-medium rounded-xl text-sm"
-                >
-                  <Send size={16} /> Telegram နဲ့ ချိတ်ဆက်မည်
-                </a>
-                <div className="bg-white rounded-xl border border-slate-200 p-3 space-y-1.5">
-                  <p className="text-[11px] text-slate-500 leading-relaxed">
-                    Bot ကို အရင် ဖွင့်ထားပြီးသားဆိုရင် Link နှိပ်ပြီးနောက် Bot ထဲမှာ အောက်ပါ ကုဒ်ကို တိုက်ရိုက် ပို့ပါ (သို့မဟုတ် <code className="bg-slate-100 px-1 rounded">/start {userId}</code>):
-                  </p>
-                  <div className="flex items-center justify-between gap-2 bg-slate-50 rounded-lg px-3 py-2">
-                    <span className="font-mono font-semibold tracking-widest text-slate-800 select-all">{userId}</span>
-                    <button type="button" onClick={() => navigator.clipboard?.writeText(userId)} className="text-xs font-medium text-blue-600 hover:text-blue-700">ကူးယူ</button>
-                  </div>
-                </div>
-              </div>
-            )}
-
-            {msg && <p className="text-xs text-center text-slate-600">{msg}</p>}
-          </div>
-        </div>
-      )}
-    </>
-  );
-};
-
 const Header: React.FC = () => {
   const navigate = useNavigate();
   const location = useLocation();
@@ -688,41 +605,42 @@ const Header: React.FC = () => {
   ];
 
   return (
-    <header className="bg-white border-b border-slate-200/80 sticky top-0 z-40">
-      <div className="max-w-5xl mx-auto px-4 h-14 flex justify-between items-center">
-        <button className="flex items-center gap-2.5" onClick={() => navigate('/')}>
-          <div className="bg-slate-900 p-2 rounded-xl">
-            <Bus size={18} className="text-white" />
+    <header className="sticky top-0 z-40 border-b border-slate-200/60 bg-white/80 backdrop-blur-xl supports-[backdrop-filter]:bg-white/70">
+      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4">
+        <button className="group flex items-center gap-3" onClick={() => navigate('/')} aria-label="YBS Guide home">
+          <div className="relative grid h-10 w-10 place-items-center rounded-2xl bg-gradient-to-br from-amber-500 to-orange-600 text-white shadow-lg shadow-amber-600/20 transition-transform group-hover:-rotate-3">
+            <Bus size={20} />
           </div>
           <div className="flex items-center gap-2">
-            <h1 className="text-base font-bold text-slate-900 tracking-tight">YBS Guide</h1>
-            <span className="text-[10px] font-semibold text-slate-600 bg-slate-100 px-1.5 py-0.5 rounded">3.1</span>
+            <div className="leading-none">
+              <h1 className="text-base font-extrabold tracking-tight text-slate-900">YBS Guide</h1>
+              <p className="mt-1 text-[10px] font-semibold uppercase tracking-[0.18em] text-slate-500">Yangon bus guide</p>
+            </div>
+            <span className="hidden rounded-full bg-brand-light/70 px-2 py-1 text-[10px] font-bold text-brand ring-1 ring-brand/10 sm:inline-flex">v3.1</span>
           </div>
         </button>
 
-        <nav className="hidden md:flex items-center gap-1">
+        <nav className="hidden items-center gap-1 rounded-full bg-slate-100/70 p-1 ring-1 ring-slate-200/70 md:flex">
           {navItems.map(item => {
             const isActive = location.pathname === item.id;
             return (
               <button
                 key={item.id}
                 onClick={() => navigate(item.id)}
-                className={`flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-medium transition-colors ${
-                  isActive ? 'bg-slate-100 text-slate-900' : 'text-slate-500 hover:text-slate-900 hover:bg-slate-50'
+                className={`flex items-center gap-2 rounded-full px-3.5 py-2 text-sm font-semibold transition-all ${
+                  isActive ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-500 hover:text-slate-900'
                 }`}
               >
-                <item.icon size={16} />
+                <item.icon size={15} className={isActive ? 'text-brand' : ''} />
                 <span>{item.label}</span>
               </button>
             );
           })}
         </nav>
 
-        <button onClick={() => navigate('/settings')} className="ui-btn-ghost p-2 rounded-xl" aria-label="Settings" title="Settings">
-          <Settings size={20} />
+        <button onClick={() => navigate('/settings')} className="ui-btn-icon grid h-10 w-10 place-items-center" aria-label="Settings" title="Settings">
+          <Settings size={19} />
         </button>
-
-        <TelegramConnect />
       </div>
     </header>
   );
@@ -929,22 +847,43 @@ const HomePage: React.FC<{
   }, []);
 
   const quickActions = [
-    { path: '/find-route', icon: Search, label: 'လမ်းကြောင်း ရှာရန်', color: 'bg-slate-900' },
-    { path: '/routes', icon: Bus, label: 'ကားလိုင်းများ', color: 'bg-brand' },
-    { path: '/ybs-new', icon: Megaphone, label: 'YBS New', color: 'bg-amber-600' },
-    { path: '/assistant', icon: MessageSquare, label: 'Assistant', color: 'bg-violet-600' },
+    { path: '/find-route', icon: Search, label: 'လမ်းကြောင်း ရှာရန်', color: 'bg-gradient-to-br from-slate-900 to-slate-700', shadow: 'shadow-slate-900/20' },
+    { path: '/routes', icon: Bus, label: 'ကားလိုင်းများ', color: 'bg-gradient-to-br from-amber-500 to-orange-600', shadow: 'shadow-amber-600/25' },
+    { path: '/ybs-new', icon: Megaphone, label: 'YBS New', color: 'bg-gradient-to-br from-rose-500 to-orange-500', shadow: 'shadow-rose-500/25' },
+    { path: '/assistant', icon: MessageSquare, label: 'Assistant', color: 'bg-gradient-to-br from-violet-600 to-indigo-600', shadow: 'shadow-violet-600/25' },
   ];
 
   return (
     <div className="max-w-5xl mx-auto px-4 py-6 md:py-10 space-y-8 pb-24 md:pb-10">
       {/* Hero */}
-      <section className="text-center space-y-3 pt-2">
-        <h2 className="text-2xl md:text-3xl font-bold text-slate-900 tracking-tight">
-          ရန်ကုန် YBS လမ်းညွှန်
-        </h2>
-        <p className="text-slate-500 text-sm md:text-base max-w-md mx-auto">
-          ကားလိုင်းရှာဖွေခြင်း၊ လမ်းကြောင်းရှာခြင်းနှင့် မြေပုံကြည့်ရှုခြင်း — အားလုံးတစ်နေရာတည်း
-        </p>
+      <section className="ui-hero px-6 py-9 text-center md:px-10 md:py-12">
+        <div className="pointer-events-none absolute -right-12 -top-16 h-48 w-48 rounded-full bg-amber-300/30 blur-2xl" aria-hidden="true" />
+        <div className="pointer-events-none absolute -bottom-20 -left-10 h-48 w-48 rounded-full bg-indigo-400/10 blur-2xl" aria-hidden="true" />
+        <div className="relative mx-auto max-w-2xl space-y-4">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-white/70 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.16em] text-amber-700 ring-1 ring-amber-600/15 backdrop-blur">
+            <Bus size={12} /> Yangon Bus Guide
+          </span>
+          <h2 className="text-3xl font-extrabold tracking-tight text-slate-900 md:text-4xl">
+            ရန်ကုန် YBS လမ်းညွှန်
+          </h2>
+          <p className="mx-auto max-w-lg text-sm leading-relaxed text-slate-600 md:text-base">
+            ကားလိုင်းရှာဖွေခြင်း၊ လမ်းကြောင်းရှာခြင်းနှင့် မြေပုံကြည့်ရှုခြင်း — အားလုံးတစ်နေရာတည်း
+          </p>
+          <div className="flex flex-wrap items-center justify-center gap-2 pt-1">
+            <button
+              onClick={() => navigate('/find-route')}
+              className="ui-btn ui-btn-primary px-5 py-2.5 text-sm"
+            >
+              <Search size={16} /> ခရီးစဉ် စတင်ရှာမည်
+            </button>
+            <button
+              onClick={() => navigate('/assistant')}
+              className="ui-btn border border-slate-200 bg-white/80 px-5 py-2.5 text-sm text-slate-700 shadow-sm backdrop-blur hover:bg-white"
+            >
+              <Sparkles size={16} className="text-amber-600" /> Assistant မေးမည်
+            </button>
+          </div>
+        </div>
       </section>
 
       {notification && !dismissed && (
@@ -982,9 +921,9 @@ const HomePage: React.FC<{
           <button
             key={action.path}
             onClick={() => navigate(action.path)}
-            className="ui-card ui-card-interactive p-4 flex flex-col items-center gap-3 text-center"
+            className="ui-card ui-card-interactive flex flex-col items-center gap-3 p-5 text-center"
           >
-            <div className={`${action.color} p-3 rounded-xl text-white`}>
+            <div className={`${action.color} grid h-12 w-12 place-items-center rounded-2xl text-white shadow-lg ${action.shadow}`}>
               <action.icon size={22} />
             </div>
             <span className="text-sm font-semibold text-slate-800">{action.label}</span>
@@ -1254,78 +1193,6 @@ const RouteDetailPage: React.FC<{
   const [predictions, setPredictions] = useState<Prediction[]>([]);
   const [predictionMsg, setPredictionMsg] = useState<string>('');
   const [loadingPredictions, setLoadingPredictions] = useState(false);
-
-  const userId = useMemo(() => getUserId(), []);
-  const [alertStop, setAlertStop] = useState<string | null>(null);
-  const [showLinkedModal, setShowLinkedModal] = useState(false);
-  const [pendingAlert, setPendingAlert] = useState<{ stopName: string; lat: number; lng: number; detail: string } | null>(null);
-
-  useEffect(() => {
-    getAlertStatus(userId)
-      .then((s) => { if (s.alert) setAlertStop(s.alert.stopName); })
-      .catch(() => {});
-  }, [userId]);
-
-  const buildRouteDetail = (): string => {
-    const lines = [`🚌 YBS ${route.id}${route.line_name ? ` (${route.line_name})` : ''} လိုင်း၏ မှတ်တိုင်များ (${routeStops.length}):`];
-    routeStops.forEach((s, i) => lines.push(`${i + 1}. ${s.name_mm}`));
-    return lines.join('\n');
-  };
-
-  const verifyAndSetPending = async () => {
-    if (!pendingAlert) return;
-    try {
-      const status = await getAlertStatus(userId);
-      if (!status.linked) {
-        setShowLinkedModal(true);
-        return;
-      }
-      const ok = await setAlert(
-        userId,
-        { name_mm: pendingAlert.stopName, lat: pendingAlert.lat, lng: pendingAlert.lng },
-        pendingAlert.detail
-      );
-      if (ok) {
-        setAlertStop(pendingAlert.stopName);
-        setPendingAlert(null);
-        setShowLinkedModal(false);
-      } else {
-        setShowLinkedModal(true);
-      }
-    } catch {
-      setShowLinkedModal(true);
-    }
-  };
-
-  const [showSuccessModal, setShowSuccessModal] = useState<{show: boolean, stopName: string}>({show: false, stopName: ''});
-
-  const handleToggleRouteAlert = async (s: BusStopDetailed) => {
-    try {
-      if (alertStop === s.name_mm) {
-        await cancelAlert(userId);
-        setAlertStop(null);
-        setPendingAlert(null);
-      } else {
-        const detail = buildRouteDetail();
-        const ok = await setAlert(
-          userId,
-          { name_mm: s.name_mm, lat: s.lat, lng: s.lng },
-          detail
-        );
-        if (ok) {
-          setAlertStop(s.name_mm);
-          setPendingAlert(null);
-          setShowSuccessModal({ show: true, stopName: s.name_mm });
-        } else {
-          // Not linked yet — ask the user to connect first, then create the alert.
-          setPendingAlert({ stopName: s.name_mm, lat: s.lat, lng: s.lng, detail });
-          setShowLinkedModal(true);
-        }
-      }
-    } catch (e) {
-      console.error(e);
-    }
-  };
 
   const activeIndex = useMemo(() => {
     if (!livePos || routeStops.length === 0) return -1;
@@ -1793,19 +1660,9 @@ const RouteDetailPage: React.FC<{
                                 <div className={`text-sm font-semibold truncate ${isActive ? 'text-emerald-800' : 'text-slate-800'}`}>{s.name_mm}</div>
                                 <div className="text-xs text-slate-500 truncate">{s.township_mm}</div>
                               </div>
-                              <div className="flex items-center gap-2 shrink-0">
-                                {isActive && (
-                                  <span className="ui-badge bg-emerald-100 text-emerald-700 border-emerald-200">လက်ရှိ</span>
-                                )}
-                                <button
-                                  type="button"
-                                  onClick={(e) => { e.stopPropagation(); handleToggleRouteAlert(s); }}
-                                  className={`p-2 rounded-lg transition-colors ${alertStop === s.name_mm ? 'text-emerald-500 bg-emerald-50' : 'text-slate-300 hover:text-slate-500 hover:bg-slate-50'}`}
-                                  title="ရောက်ခါနီး သတိပေးချက်"
-                                >
-                                  <Bell size={16} fill={alertStop === s.name_mm ? 'currentColor' : 'none'} />
-                                </button>
-                              </div>
+                              {isActive && (
+                                <span className="ui-badge bg-emerald-100 text-emerald-700 border-emerald-200">လက်ရှိ</span>
+                              )}
                             </div>
                           </div>
                         </div>
@@ -1830,64 +1687,6 @@ const RouteDetailPage: React.FC<{
         </div>
       </div>
 
-	        {(showLinkedModal || showSuccessModal.show) && (
-	          <div className="fixed inset-0 z-[2000] flex items-center justify-center p-6 bg-slate-900/60 backdrop-blur-sm animate-fade-in">
-	             <div className="bg-white rounded-2xl shadow-xl w-full max-w-sm overflow-hidden animate-scale-in">
-	                <div className="p-6 text-center space-y-4">
-	                   <div className={`mx-auto w-16 h-16 rounded-full flex items-center justify-center ${showSuccessModal.show ? 'bg-emerald-100 text-emerald-600' : 'bg-blue-100 text-blue-600'}`}>
-	                      {showSuccessModal.show ? <CheckCircle2 size={32} /> : <Bot size={32} />}
-	                   </div>
-	                   <div>
-	                      <h4 className="text-lg font-bold text-slate-900">
-	                        {showSuccessModal.show ? 'သတိပေးချက်သတ်မှတ်ပြီးပါပြီ' : 'Telegram နှင့် ချိတ်ဆက်ရန်'}
-	                      </h4>
-	                      <p className="text-sm text-slate-500 mt-2">
-	                        {showSuccessModal.show 
-	                          ? `"${showSuccessModal.stopName}" မှတ်တိုင်သို့ ရောက်ရှိရန် နီးကပ်လာပါက Telegram မှတစ်ဆင့် သတိပေးချက် ပို့ပေးပါမည်။`
-	                          : 'သတိပေးချက် ရယူရန် သင်၏ Telegram Account ကို အရင် ချိတ်ဆက်ပေးဖို့ လိုအပ်ပါသည်။'}
-	                      </p>
-	                   </div>
-	                   <div className="flex flex-col gap-2 pt-2">
-	                      {showSuccessModal.show ? (
-	                        <button
-	                          onClick={() => setShowSuccessModal({ show: false, stopName: '' })}
-	                          className="ui-btn ui-btn-primary w-full py-3"
-	                        >
-	                          ကောင်းပါပြီ
-	                        </button>
-	                      ) : (
-	                        <>
-	                          <a
-	                            href={connectUrl(userId)}
-	                            target="_blank"
-	                            rel="noopener noreferrer"
-	                            className="ui-btn bg-blue-500 hover:bg-blue-600 text-white w-full py-3 flex items-center justify-center gap-2"
-	                          >
-	                            <Send size={18} />
-	                            <span>Telegram နှင့် ချိတ်ဆက်မည်</span>
-	                          </a>
-	                          {pendingAlert && (
-	                            <button
-	                              onClick={verifyAndSetPending}
-	                              className="ui-btn ui-btn-primary w-full py-3 flex items-center justify-center gap-2"
-	                            >
-	                              <CheckCircle2 size={16} />
-	                              <span>ချိတ်ဆက်ပြီးပါပြီ — သတိပေးချက် ယူမည်</span>
-	                            </button>
-	                          )}
-	                          <button
-	                            onClick={() => setShowLinkedModal(false)}
-	                            className="ui-btn-ghost w-full py-3 text-slate-500"
-	                          >
-	                            နောက်မှလုပ်မည်
-	                          </button>
-	                        </>
-	                      )}
-	                   </div>
-	                </div>
-	             </div>
-	          </div>
-	        )}
    	        {showReport && (
    	          <ReportBusUpdateModal
    	            routeId={route.id}
@@ -2107,109 +1906,6 @@ const RoutePlanDetailPage: React.FC<{
   const alertedRef = useRef<Set<string>>(new Set());
   const prevStopKeyRef = useRef<string>('');
   const ARRIVAL_THRESHOLD_KM = 0.2;
-
-  // Telegram Alert States
-  const userId = useMemo(() => getUserId(), []);
-  const [alertLoading, setAlertLoading] = useState(false);
-  const [activeAlertStop, setActiveAlertStop] = useState<string | null>(null);
-
-  useEffect(() => {
-    getAlertStatus(userId).then(s => {
-      if (s.alert) setActiveAlertStop(s.alert.stopName);
-    });
-  }, [userId]);
-
-  const [showLinkedModal, setShowLinkedModal] = useState<{show: boolean, stopName: string, success: boolean}>({show: false, stopName: '', success: false});
-  const [pendingAlert, setPendingAlert] = useState<{ stopName: string; lat: number; lng: number; detail: string } | null>(null);
-
-  const verifyAndSetPending = async () => {
-    if (!pendingAlert) return;
-    setAlertLoading(true);
-    try {
-      const status = await getAlertStatus(userId);
-      if (!status.linked) {
-        setShowLinkedModal({ show: true, stopName: pendingAlert.stopName, success: false });
-        return;
-      }
-      const ok = await setAlert(
-        userId,
-        { name_mm: pendingAlert.stopName, lat: pendingAlert.lat, lng: pendingAlert.lng },
-        pendingAlert.detail
-      );
-      if (ok) {
-        setActiveAlertStop(pendingAlert.stopName);
-        setPendingAlert(null);
-        setShowLinkedModal({ show: true, stopName: pendingAlert.stopName, success: true });
-      } else {
-        setShowLinkedModal({ show: true, stopName: pendingAlert.stopName, success: false });
-      }
-    } catch {
-      setShowLinkedModal({ show: true, stopName: pendingAlert?.stopName || '', success: false });
-    } finally {
-      setAlertLoading(false);
-    }
-  };
-
-  const buildAlertDetail = (stepIndex: number): string => {
-    const lines: string[] = ['🚌 လမ်းကြောင်းအစီအစဉ် (Route Plan):'];
-    steps.forEach((st, i) => {
-      const r = st.route;
-      const lineName = r.line_name ? ` (${r.line_name})` : '';
-      const marker = i === stepIndex ? '  ◀️ ဤမှတ်တိုင်သို့ သတိပေးထားပါသည်' : '';
-      lines.push(`${i + 1}. YBS ${r.id}${lineName} — စီး: ${st.fromStop} → ဆင်း: ${st.toStop}${marker}`);
-    });
-
-    const step = steps[stepIndex];
-    if (step) {
-      const detailed = step.route.stopsDetailed || [];
-      const fromIdx = detailed.findIndex(s => s.name_mm === step.fromStop);
-      const toIdx = detailed.findIndex(s => s.name_mm === step.toStop);
-      if (fromIdx >= 0 && toIdx >= 0) {
-        const seg = detailed.slice(Math.min(fromIdx, toIdx), Math.max(fromIdx, toIdx) + 1);
-        if (seg.length) {
-          lines.push('', `🚏 YBS ${step.route.id} ဖြတ်သန်းမည့် မှတ်တိုင်များ:`);
-          seg.forEach(s => lines.push(`• ${s.name_mm}`));
-        }
-      }
-    }
-    return lines.join('\n');
-  };
-
-  const handleToggleAlert = async (stopName: string, stepIndex: number) => {
-    setAlertLoading(true);
-    try {
-      if (activeAlertStop === stopName) {
-        await cancelAlert(userId);
-        setActiveAlertStop(null);
-        setPendingAlert(null);
-        return;
-      }
-      const stop = resolveStop(stopName);
-      if (!stop) {
-        setShowLinkedModal({ show: true, stopName, success: false });
-        return;
-      }
-      const detail = buildAlertDetail(stepIndex);
-      const ok = await setAlert(
-        userId,
-        { name_mm: stopName, lat: stop.lat, lng: stop.lng },
-        detail
-      );
-      if (ok) {
-        setActiveAlertStop(stopName);
-        setPendingAlert(null);
-        setShowLinkedModal({ show: true, stopName, success: true });
-      } else {
-        // Not linked yet — remember the target and ask the user to connect first.
-        setPendingAlert({ stopName, lat: stop.lat, lng: stop.lng, detail });
-        setShowLinkedModal({ show: true, stopName, success: false });
-      }
-    } catch (e) {
-      console.error(e);
-    } finally {
-      setAlertLoading(false);
-    }
-  };
 
   const stopsByName = useMemo(() => {
     const m = new Map<string, BusStop>();
@@ -2655,29 +2351,9 @@ const RoutePlanDetailPage: React.FC<{
                        <div className="flex items-start gap-3 relative z-10">
                           <div className="w-4 h-4 rounded-full bg-rose-500 border-2 border-white shadow-sm mt-0.5"></div>
                           <div className="flex-1 min-w-0">
-                             <div className="flex items-center justify-between gap-2">
-                                <div className="min-w-0">
-                                   <p className="text-[10px] text-slate-500 font-bold uppercase tracking-wider">Alighting</p>
-                                   <p className="text-sm font-semibold text-slate-900 truncate">{st.toStop}</p>
-                                </div>
-                                <button 
-                                  onClick={(e) => { e.stopPropagation(); handleToggleAlert(st.toStop, idx); }}
-                                  disabled={alertLoading}
-                                  className={`flex items-center gap-1.5 px-3 py-2 rounded-full text-[10px] font-bold transition-all border shadow-md shrink-0 active:scale-95 ${
-                                    activeAlertStop === st.toStop 
-                                      ? 'bg-emerald-600 text-white border-emerald-700 ring-4 ring-emerald-100 scale-105' 
-                                      : 'bg-white text-slate-700 border-slate-200 hover:border-brand/50 hover:bg-slate-50'
-                                  }`}
-                                >
-                                  {alertLoading && activeAlertStop !== st.toStop ? (
-                                    <RefreshCw size={12} className="animate-spin" />
-                                  ) : activeAlertStop === st.toStop ? (
-                                    <CheckCircle2 size={12} />
-                                  ) : (
-                                    <Bell size={12} />
-                                  )}
-                                  <span>{activeAlertStop === st.toStop ? 'သတိပေးချက် ယူပြီးပါပြီ' : 'သတိပေးချက် ရယူပါ'}</span>
-                                </button>
+                             <div className="min-w-0">
+                                <p className="text-[10px] text-slate-500 font-bold uppercase tracking-wider">Alighting</p>
+                                <p className="text-sm font-semibold text-slate-900 truncate">{st.toStop}</p>
                              </div>
                           </div>
                        </div>
@@ -2690,67 +2366,6 @@ const RoutePlanDetailPage: React.FC<{
          </div>
        </div>
 
-        {showLinkedModal.show && (
-          <div className="fixed inset-0 z-[2000] flex items-center justify-center p-6 bg-slate-900/60 backdrop-blur-sm animate-fade-in">
-            <div className="bg-white rounded-2xl shadow-xl w-full max-w-sm overflow-hidden animate-scale-in">
-               <div className="p-6 text-center space-y-4">
-                  <div className={`mx-auto w-16 h-16 rounded-full flex items-center justify-center ${showLinkedModal.success ? 'bg-emerald-100 text-emerald-600' : 'bg-blue-100 text-blue-600'}`}>
-                     {showLinkedModal.success ? <CheckCircle2 size={32} /> : <Bot size={32} />}
-                  </div>
-                  
-                  <div>
-                     <h4 className="text-lg font-bold text-slate-900">
-                        {showLinkedModal.success ? 'သတိပေးချက်သတ်မှတ်ပြီးပါပြီ' : 'Telegram နှင့် ချိတ်ဆက်ရန်'}
-                     </h4>
-                     <p className="text-sm text-slate-500 mt-2">
-                        {showLinkedModal.success 
-                          ? `"${showLinkedModal.stopName}" မှတ်တိုင်သို့ ရောက်ရှိရန် နီးကပ်လာပါက Telegram မှတစ်ဆင့် သတိပေးချက် ပို့ပေးပါမည်။` 
-                          : 'သတိပေးချက်များ ရယူနိုင်ရန်အတွက် သင်၏ Telegram Account ကို အရင်ဆုံး ချိတ်ဆက်ပေးဖို့ လိုအပ်ပါသည်။'}
-                     </p>
-                  </div>
-
-                  <div className="flex flex-col gap-2 pt-2">
-                     {showLinkedModal.success ? (
-                       <button 
-                         onClick={() => setShowLinkedModal({ ...showLinkedModal, show: false })}
-                         className="ui-btn ui-btn-primary w-full py-3"
-                       >
-                         ကောင်းပါပြီ
-                       </button>
-                     ) : (
-                       <>
-                         <a 
-                            href={connectUrl(userId)}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="ui-btn bg-blue-500 hover:bg-blue-600 text-white w-full py-3 flex items-center justify-center gap-2"
-                          >
-                              <Send size={18} />
-                              <span>Telegram နှင့် ချိတ်ဆက်မည်</span>
-                            </a>
-                            {pendingAlert && (
-                              <button
-                                onClick={verifyAndSetPending}
-                                disabled={alertLoading}
-                                className="ui-btn ui-btn-primary w-full py-3 flex items-center justify-center gap-2"
-                              >
-                                {alertLoading ? <RefreshCw size={16} className="animate-spin" /> : <CheckCircle2 size={16} />}
-                                <span>ချိတ်ဆက်ပြီးပါပြီ — သတိပေးချက် ယူမည်</span>
-                              </button>
-                            )}
-                            <button 
-                              onClick={() => setShowLinkedModal({ ...showLinkedModal, show: false })}
-                              className="ui-btn-ghost w-full py-3 text-slate-500"
-                            >
-                              နောက်မှလုပ်မည်
-                            </button>
-                       </>
-                     )}
-                  </div>
-               </div>
-            </div>
-         </div>
-       )}
      </div>
    );
 };
@@ -2789,85 +2404,6 @@ const StopDetailPage: React.FC<{
     return () => map.remove();
   }, [stop]);
 
-  const userId = useMemo(() => getUserId(), []);
-  const [alertLoading, setAlertLoading] = useState(false);
-  const [alertActive, setAlertActive] = useState(false);
-  const [showLinkedModal, setShowLinkedModal] = useState(false);
-  const [pendingAlert, setPendingAlert] = useState<{ stopName: string; lat: number; lng: number; detail: string } | null>(null);
-
-  useEffect(() => {
-    getAlertStatus(userId).then(s => {
-      if (s.alert && s.alert.stopName === stop.name_mm) setAlertActive(true);
-    });
-  }, [userId, stop.name_mm]);
-
-  const buildRouteDetail = (): string => {
-    const lines = [`🚌 ဖြတ်သန်းသွားသော ကားလိုင်းများ (${passingRoutes.length}):`];
-    passingRoutes.forEach((r) => {
-      const lineName = r.line_name ? ` (${r.line_name})` : '';
-      lines.push(`• YBS ${r.id}${lineName}${r.operator ? ` — ${r.operator}` : ''}`);
-    });
-    return lines.join('\n');
-  };
-
-  const verifyAndSetPending = async () => {
-    if (!pendingAlert) return;
-    setAlertLoading(true);
-    try {
-      const status = await getAlertStatus(userId);
-      if (!status.linked) {
-        setShowLinkedModal(true);
-        return;
-      }
-      const ok = await setAlert(
-        userId,
-        { name_mm: pendingAlert.stopName, lat: pendingAlert.lat, lng: pendingAlert.lng },
-        pendingAlert.detail
-      );
-      if (ok) {
-        setAlertActive(true);
-        setPendingAlert(null);
-        setShowLinkedModal(false);
-      } else {
-        setShowLinkedModal(true);
-      }
-    } catch {
-      setShowLinkedModal(true);
-    } finally {
-      setAlertLoading(false);
-    }
-  };
-
-  const handleAlert = async () => {
-    setAlertLoading(true);
-    try {
-      if (alertActive) {
-        await cancelAlert(userId);
-        setAlertActive(false);
-        setPendingAlert(null);
-      } else {
-        const detail = buildRouteDetail();
-        const ok = await setAlert(
-          userId,
-          { name_mm: stop.name_mm, lat: stop.lat, lng: stop.lng },
-          detail
-        );
-        if (ok) {
-          setAlertActive(true);
-          setPendingAlert(null);
-        } else {
-          // Not linked yet — ask the user to connect first, then create the alert.
-          setPendingAlert({ stopName: stop.name_mm, lat: stop.lat, lng: stop.lng, detail });
-          setShowLinkedModal(true);
-        }
-      }
-    } catch (e) {
-      console.error(e);
-    } finally {
-      setAlertLoading(false);
-    }
-  };
-
   return (
     <div className="fixed inset-0 z-[60] flex md:items-center justify-center md:p-6 overflow-hidden bg-slate-900/40 backdrop-blur-sm animate-fade-in">
       <div className="bg-white w-full h-full md:max-w-2xl md:h-auto md:max-h-[90vh] flex flex-col md:rounded-2xl md:shadow-lg overflow-hidden">
@@ -2881,19 +2417,9 @@ const StopDetailPage: React.FC<{
               <p className="text-[10px] text-slate-500 font-medium uppercase tracking-wider">{stop.township_mm}</p>
             </div>
           </div>
-          <div className="flex items-center gap-1">
-            <button 
-              onClick={handleAlert}
-              disabled={alertLoading}
-              className={`ui-btn-icon ${alertActive ? 'text-emerald-500 bg-emerald-50' : 'text-slate-500'}`}
-              title="ရောက်ခါနီး သတိပေးချက်"
-            >
-              {alertLoading ? <RefreshCw size={18} className="animate-spin" /> : <Bell size={18} fill={alertActive ? 'currentColor' : 'none'} />}
-            </button>
-            <button onClick={onClose} className="ui-btn-icon" aria-label="Close">
-              <X size={18} />
-            </button>
-          </div>
+          <button onClick={onClose} className="ui-btn-icon" aria-label="Close">
+            <X size={18} />
+          </button>
         </div>
 
         <div className="flex-1 flex flex-col overflow-hidden">
@@ -2935,48 +2461,6 @@ const StopDetailPage: React.FC<{
          </div>
        </div>
 
-        {showLinkedModal && (
-          <div className="fixed inset-0 z-[100] flex items-center justify-center p-6 bg-slate-900/60 backdrop-blur-sm animate-fade-in">
-             <div className="bg-white rounded-2xl shadow-xl w-full max-w-sm overflow-hidden animate-scale-in">
-                <div className="p-6 text-center space-y-4">
-                   <div className="mx-auto w-16 h-16 rounded-full flex items-center justify-center bg-blue-100 text-blue-600">
-                      <Bot size={32} />
-                   </div>
-                   <div>
-                      <h4 className="text-lg font-bold text-slate-900">Telegram နှင့် ချိတ်ဆက်ရန်</h4>
-                      <p className="text-sm text-slate-500 mt-2">သတိပေးချက် ရယူရန် သင်၏ Telegram Account ကို အရင် ချိတ်ဆက်ပေးဖို့ လိုအပ်ပါသည်။</p>
-                   </div>
-                   <div className="flex flex-col gap-2 pt-2">
-                      <a
-                        href={connectUrl(userId)}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="ui-btn bg-blue-500 hover:bg-blue-600 text-white w-full py-3 flex items-center justify-center gap-2"
-                      >
-                        <Send size={18} />
-                        <span>Telegram နှင့် ချိတ်ဆက်မည်</span>
-                      </a>
-                      {pendingAlert && (
-                        <button
-                          onClick={verifyAndSetPending}
-                          disabled={alertLoading}
-                          className="ui-btn ui-btn-primary w-full py-3 flex items-center justify-center gap-2"
-                        >
-                          {alertLoading ? <RefreshCw size={16} className="animate-spin" /> : <CheckCircle2 size={16} />}
-                          <span>ချိတ်ဆက်ပြီးပါပြီ — သတိပေးချက် ယူမည်</span>
-                        </button>
-                      )}
-                      <button
-                        onClick={() => setShowLinkedModal(false)}
-                        className="ui-btn-ghost w-full py-3 text-slate-500"
-                      >
-                        နောက်မှလုပ်မည်
-                      </button>
-                   </div>
-                </div>
-             </div>
-          </div>
-        )}
      </div>
    );
 };
@@ -3271,34 +2755,6 @@ const SettingsPage: React.FC = () => {
   const [copiedKpay, setCopiedKpay] = useState(false);
   const [copiedWave, setCopiedWave] = useState(false);
 
-  // Telegram link / alert status
-  const userId = useMemo(() => getUserId(), []);
-  const [tgStatus, setTgStatus] = useState<AlertStatus | null>(null);
-  const [tgBusy, setTgBusy] = useState(false);
-  const [tgMsg, setTgMsg] = useState('');
-
-  useEffect(() => {
-    let cancelled = false;
-    getAlertStatus(userId)
-      .then((s) => { if (!cancelled) setTgStatus(s); })
-      .catch(() => { if (!cancelled) setTgStatus({ linked: false, alert: null }); });
-    return () => { cancelled = true; };
-  }, [userId]);
-
-  const handleCancelTgAlert = async () => {
-    setTgBusy(true);
-    setTgMsg('');
-    try {
-      await cancelAlert(userId);
-      setTgStatus((s) => (s ? { ...s, alert: null } : s));
-      setTgMsg('🚫 သတိပေးချက် ပယ်ဖျက်ပြီးပါပြီ။');
-    } catch {
-      setTgMsg('ပယ်ဖျက်၍ မရပါ။');
-    } finally {
-      setTgBusy(false);
-    }
-  };
-
   useEffect(() => {
     const updateCacheInfo = () => {
       try {
@@ -3361,7 +2817,18 @@ const SettingsPage: React.FC = () => {
 
   return (
     <div className="max-w-4xl mx-auto px-4 py-6 md:py-8 space-y-6 pb-24 md:pb-8">
-      
+      <section className="ui-hero px-6 py-7">
+        <div className="relative flex items-center gap-4">
+          <div className="grid h-12 w-12 place-items-center rounded-2xl bg-slate-900 text-white shadow-lg shadow-slate-900/20">
+            <Settings size={22} />
+          </div>
+          <div>
+            <h2 className="text-xl font-extrabold tracking-tight text-slate-900">ဆက်တင်</h2>
+            <p className="mt-0.5 text-sm text-slate-600">အက်ပ် အချက်အလက်၊ ဒေတာနှင့် အကြောင်းအရာများ</p>
+          </div>
+        </div>
+      </section>
+
       {/* 1. App Data Sync / Update Card (အပေါ်က Function အတွက် UI ကတ်ပြား) */}
       <div className="ui-card p-6 bg-white rounded-2xl shadow-sm border border-slate-100">
         <div className="flex items-center gap-4 mb-5">
@@ -3418,62 +2885,6 @@ const SettingsPage: React.FC = () => {
         </div>
       </div>
 
-      {/* 1b. Telegram Alert / Link Card */}
-      <div className="ui-card p-6 bg-white rounded-2xl shadow-sm border border-slate-100">
-        <div className="flex items-center gap-4 mb-5">
-          <div className="bg-gradient-to-tr from-sky-500 to-blue-400 p-3 rounded-xl text-white">
-            <Bot size={20} />
-          </div>
-          <div>
-            <h3 className="font-semibold text-slate-900">Telegram သတိပေးချက်</h3>
-            <p className="text-sm text-slate-500">မှတ်တိုင် နီးကပ်လျှင် သတိပေးခံရန် ချိတ်ဆက်ပါ</p>
-          </div>
-        </div>
-
-        {tgStatus && tgStatus.alert ? (
-          <div className="bg-emerald-50 border border-emerald-100 rounded-xl p-4 space-y-2">
-            <p className="text-sm text-emerald-700">🔔 <b>{tgStatus.alert.stopName}</b> မှတ်တိုင်သို့ ရောက်လျှင် သတိပေးပါမည်။</p>
-            <p className="text-xs text-emerald-600">Bot သို့ Live Location ပို့ပေးပါ။</p>
-            <button
-              onClick={handleCancelTgAlert}
-              disabled={tgBusy}
-              className="ui-btn-ghost w-full justify-center py-2 text-rose-600 border-rose-200 hover:bg-rose-50 disabled:opacity-50"
-            >သတိပေးချက် ပယ်ဖျက်မည်</button>
-          </div>
-        ) : tgStatus && tgStatus.linked ? (
-          <div className="bg-emerald-50 border border-emerald-100 rounded-xl p-4 text-sm text-emerald-700">
-            ✅ ချိတ်ဆက်ပြီးပါပြီ။ မှတ်တိုင်တစ်ခုချက် ဖွင့်ပြီး "သတိပေးပါ" ကို နှိပ်ပါ။
-          </div>
-        ) : (
-          <div className="space-y-3">
-            <p className="text-xs text-slate-600">Telegram နှင့် ချိတ်ဆက်ပြီး မှတ်တိုင် နီးကပ်လျှင် သတိပေးခံရန် ရွေးချယ်ပါ။</p>
-            <a
-              href={connectUrl(userId)}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center justify-center gap-2 w-full py-2.5 px-4 bg-[#26A5E4] hover:bg-[#2297cc] text-white font-medium rounded-xl shadow-sm transition-colors text-sm"
-            >
-              <Send size={16} /> Telegram နဲ့ ချိတ်ဆက်မည်
-            </a>
-            <div className="bg-white rounded-xl border border-slate-200 p-3 space-y-1.5">
-              <p className="text-[11px] text-slate-500 leading-relaxed">
-                Bot ကို အရင် ဖွင့်ထားပြီးသားဆိုရင် Link နှိပ်ပြီးနောက် Bot ထဲမှာ အောက်ပါ ကုဒ်ကို တိုက်ရိုက် ပို့ပါ (သို့မဟုတ် <code className="bg-slate-100 px-1 rounded">/start {userId}</code>):
-              </p>
-              <div className="flex items-center justify-between gap-2 bg-slate-50 rounded-lg px-3 py-2">
-                <span className="font-mono font-semibold tracking-widest text-slate-800 select-all">{userId}</span>
-                <button
-                  type="button"
-                  onClick={() => navigator.clipboard?.writeText(userId)}
-                  className="text-xs font-medium text-blue-600 hover:text-blue-700"
-                >ကူးယူ</button>
-              </div>
-            </div>
-          </div>
-        )}
-
-        {tgMsg && <p className="text-xs text-center text-slate-600 mt-3">{tgMsg}</p>}
-      </div>
-
       {/* 2. Developer Info Card */}
       <div className="ui-card p-6 bg-white rounded-2xl shadow-sm border border-slate-100">
         <div className="flex items-center gap-4 mb-5">
@@ -3503,14 +2914,12 @@ const SettingsPage: React.FC = () => {
           <div className="bg-slate-50 rounded-xl p-4 space-y-3">
             <div>
               <p className="ui-label text-xs font-medium text-slate-500 uppercase tracking-wider">Developer</p>
-              <p className="font-semibold text-slate-800 mt-0.5">Arkar Yan</p>
-              <p className="text-sm text-slate-500">Project Manager | Instructor</p>
+              <p className="font-semibold text-slate-800 mt-0.5">AungPyaeSoneUCS</p>
             </div>
 
             <div className="pt-3 border-t border-slate-200 space-y-2">
-              <p className="ui-label text-xs font-medium text-slate-500 uppercase tracking-wider">Get In Touch</p>
-              <p className="text-sm text-blue-600 font-medium">info@arkaryan.net</p>
-              <p className="text-sm text-slate-600">https://www.arkaryan.net/</p>
+              <p className="ui-label text-xs font-medium text-slate-500 uppercase tracking-wider">Contact</p>
+              <a href="mailto:aungpyaesone.ucsm@gmail.com" className="text-sm text-brand font-medium hover:underline">aungpyaesone.ucsm@gmail.com</a>
             </div>
           </div>
         </div>
@@ -3531,10 +2940,10 @@ const SettingsPage: React.FC = () => {
         {/* Main Banner Text */}
         <div className="bg-blue-50/60 rounded-xl p-4 border border-blue-100/50">
           <p className="text-sm text-slate-700 leading-relaxed font-medium">
-            <span className="font-semibold text-blue-600">YBS Guide Bot Version 3.1</span> ကို Telegram တွင် စတင်အသုံးပြုနိုင်ပြီဖြစ်ကြောင်း သတင်းကောင်းပါးအပ်ပါတယ် ✌️
+            <span className="font-semibold text-blue-600">YBS Guide Version 3.1</span> ကို စတင်အသုံးပြုနိုင်ပြီဖြစ်ကြောင်း သတင်းကောင်းပါးအပ်ပါတယ် ✌️
           </p>
           <p className="text-sm text-slate-600 leading-relaxed mt-2">
-            ရန်ကုန်မြို့နေ မိဘပြည်သူများ ဘတ်စ်ကားစီးနင်းရာတွင် ပိုမိုအဆင်ပြေချောမွေ့စေဖို့အတွက် YBS AI Version 3.1 ကို အောက်ပါ Features အသစ်တွေနဲ့ မွမ်းမံထားပါတယ်။
+            ရန်ကုန်မြို့နေ မိဘပြည်သူများ ဘတ်စ်ကားစီးနင်းရာတွင် ပိုမိုအဆင်ပြေချောမွေ့စေဖို့အတွက် YBS Guide Version 3.1 ကို အောက်ပါ Features အသစ်တွေနဲ့ မွမ်းမံထားပါတယ်။
           </p>
         </div>
 
@@ -3555,8 +2964,8 @@ const SettingsPage: React.FC = () => {
               <CheckCircle2 size={14} />
             </div>
             <div>
-              <p className="text-sm font-semibold text-slate-800">Telegram Alert System</p>
-              <p className="text-xs text-slate-500">မှတ်တိုင်နီးကပ်လျှင် Telegram မှတဆင့် သတိပေးချက်ပေးပို့ခြင်း။</p>
+              <p className="text-sm font-semibold text-slate-800">Arrival Alerts</p>
+              <p className="text-xs text-slate-500">မှတ်တိုင်နီးကပ်လျှင် ဖုန်းပေါ်တွင် သတိပေးချက်ပေးပို့ခြင်း။</p>
             </div>
           </div>
 
@@ -4444,11 +3853,11 @@ const BusUpdatesFeed: React.FC<{
 const PrivacyPolicyPage: React.FC = () => (
   <article className="max-w-3xl mx-auto px-5 py-10 pb-20 prose prose-slate">
     <p className="text-sm text-slate-500">Last updated: 1 October 2026</p>
-    <h1>YBS AI Privacy Policy</h1>
-    <p>YBS AI is a Yangon bus-route guide. This policy explains what the app accesses, stores, uses, and shares.</p>
+    <h1>YBS Guide Privacy Policy</h1>
+    <p>YBS Guide is a Yangon bus-route guide. This policy explains what the app accesses, stores, uses, and shares.</p>
     <h2>Location data</h2>
     <p><strong>Before requesting location permission, the app shows an in-app disclosure and asks for your explicit consent.</strong></p>
-    <p>When you choose Near Me, map picking, live tracking, walking directions, or an arrival alert, YBS AI accesses and uses your device's precise location.</p>
+    <p>When you choose Near Me, map picking, live tracking, walking directions, or an arrival alert, YBS Guide accesses and uses your device's precise location.</p>
     <ul>
       <li><strong>Why:</strong> to find nearby bus stops, show your position on a map, calculate route distance, and notify you when an arrival-alert stop is near.</li>
       <li><strong>How:</strong> location is used to calculate distances and alert status on the device.</li>
@@ -4460,7 +3869,7 @@ const PrivacyPolicyPage: React.FC = () => (
     <h2>Network requests</h2>
     <p>The app may contact the YBS service for route refreshes, bus-position updates, arrival estimates, notifications, and feedback links. Requests contain feature-related route or request parameters, not GPS coordinates.</p>
     <h2>Notifications and deletion</h2>
-    <p>If you grant notification permission or enable Arrival Alert, the app may display a local notification, vibrate, or speak an arrival message. Local data can be removed from Settings or by clearing app storage. Contact <a href="mailto:info@arkaryan.net">info@arkaryan.net</a> with privacy questions or deletion requests.</p>
+    <p>If you grant notification permission or enable Arrival Alert, the app may display a local notification, vibrate, or speak an arrival message. Local data can be removed from Settings or by clearing app storage. Contact <a href="mailto:aungpyaesone.ucsm@gmail.com">aungpyaesone.ucsm@gmail.com</a> with privacy questions or deletion requests.</p>
   </article>
 );
 

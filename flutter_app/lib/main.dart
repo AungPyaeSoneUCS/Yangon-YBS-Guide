@@ -65,7 +65,7 @@ class YbsApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'YBS AI',
+      title: 'YBS Guide',
       debugShowCheckedModeBanner: false,
       // Keep the original light-mode visual design regardless of device theme.
       theme: AppTheme.light(),
@@ -133,7 +133,7 @@ class _RootShellState extends State<RootShell> {
             ),
             const SizedBox(width: 10),
             const Text(
-              'YBS AI',
+              'YBS Guide',
               style: TextStyle(
                 fontWeight: FontWeight.bold,
                 fontSize: 16,
@@ -348,7 +348,7 @@ class _StartupErrorScreen extends StatelessWidget {
               ),
               const SizedBox(height: 18),
               const Text(
-                'YBS AI',
+                'YBS Guide',
                 style: TextStyle(
                   fontWeight: FontWeight.bold,
                   fontSize: 20,
@@ -389,7 +389,7 @@ class _SplashScreen extends StatelessWidget {
             _BouncingBus(),
             SizedBox(height: 18),
             Text(
-              'YBS AI',
+              'YBS Guide',
               style: TextStyle(
                 fontWeight: FontWeight.bold,
                 fontSize: 20,
