@@ -1,8 +1,8 @@
 {
   "name": "yangon-ybs-guide",
   "private": true,
-  "version": "3.1.0",
-  "description": "Offline-first Yangon YBS bus route guide with interactive maps, route search, and a bilingual assistant.",
+  "version": "0.1.0-beta",
+  "description": "Offline-first Yangon YBS bus route guide with interactive maps and route search.",
   "type": "module",
   "engines": {
     "node": ">=18"

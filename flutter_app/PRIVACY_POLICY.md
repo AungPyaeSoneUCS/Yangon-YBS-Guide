@@ -1,33 +1,67 @@
-# YBS Guide Privacy Policy
+﻿# Privacy Policy (YBS Guide)
 
-**Last updated:** 1 October 2026
+**Last updated:** 27 December 2026  
+**App:** YBS Guide  
+**Developer:** AungPyaeSoneUCS  
+**Contact:** aungpyaesone.ucsm@gmail.com
 
-YBS Guide is a Yangon bus-route guide. This policy describes what the current application stores, what it sends over the network, and how users can control or delete local data.
+YBS Guide helps people navigate Yangon bus routes. This policy explains what the app accesses, what stays on your device, and how information is handled.
 
-## Data stored on the device
+## Information We Use
 
-The application stores route and stop data locally so route search can continue without an internet connection. It may also store favorite routes, favorite stops, saved trips, recent search history, notification state, and an active arrival-alert queue in the device application storage. These records are used only to provide the corresponding feature and are not sold.
+### 1. Location (Optional)
+If you choose features like Nearby Stops, map location, route planning with GPS, or arrival alerts, the app may access your device location **only after an in-app disclosure and your explicit consent**.
 
-## Location data
+- Used to find nearby stops, show your position, and trigger arrival alerts
+- Background location is used only when you explicitly enable an arrival alert
+- Precise GPS coordinates are not sold or shared for advertising
 
-Location permission is optional. Before requesting it, YBS Guide shows an in-app disclosure and asks for the user's explicit consent. When the user selects Near Me, map picking, live tracking, walking directions, or an arrival alert, the application accesses and uses the device's precise location to find a nearby stop, display the user on a map, or calculate distance to the selected stop. The current implementation does not send GPS coordinates to the application API, sell them, or share them with third parties. Background location is requested only for an explicitly enabled arrival alert and the foreground service stops when the alert queue is cleared or completed.
+### 2. Local App Data (On Your Device)
+The app may store locally:
+- favorites (routes/stops)
+- saved trips / recent searches
+- cached route and stop data
+- notification/alert state
 
-## Network requests
+This improves speed and offline-friendly use.
 
-The application may contact the YBS service for route-data refreshes, bus-position updates, arrival estimates, notifications, and feedback links. Requests for live route information include the selected route or request parameters needed by that feature. The offline route search itself is performed on the device. Network failures do not prevent the cached route directory from being used.
+### 3. Community Submissions (If You Submit)
+If you submit bus updates or feedback, the app may send:
+- route/stop/context details
+- message/type you entered
+- anonymous local ID (for basic service quality/moderation support)
 
-## Notifications and speech
+Only submit information you are comfortable sharing.
 
-If the user grants notification permission or enables an arrival alert, the application may display a local notification, vibrate, and speak an arrival message. Users can revoke notification, location, or microphone-related permissions through Android or iOS settings. The application does not use microphone recording for the local assistant.
+## What We Do Not Do
 
-## User controls and deletion
+- No sale of personal information
+- No account required for core route features
+- No third-party advertising profile tracking by the app
+- No GPS coordinates sent to the YBS app API as part of normal route search
 
-Favorites, saved trips, recent searches, cached route data, and an active alert can be removed from the application settings or by clearing the application storage from the operating-system settings. Users may contact **aungpyaesone.ucsm@gmail.com** with privacy questions or deletion requests.
+## Permissions
 
-## Children and third parties
+- **Location**: optional; needed for nearby/map/arrival features
+- **Notifications**: optional; used for local arrival reminders/alerts
 
-YBS Guide is a general public-transport utility. It does not knowingly sell personal information or use the local assistant to collect sensitive personal information. Third-party map tiles, operating-system location services, notification services, and the configured YBS API may process technical requests according to their own policies.
+You can deny permissions and still use many features manually.
 
-## Changes
+## Data Storage & Security
 
-If the data practices change, this document and the in-app privacy section will be updated before the relevant feature is released.
+- Local data is stored on your device for app functionality
+- You can clear local/cached data in app settings or device storage settings
+- Network requests use HTTPS when available
+- Only data needed for the requested feature is sent (e.g., feedback, updates, notifications)
+
+## Your Choices
+
+- Use manual stop selection instead of GPS
+- Disable location/notification permissions in device settings
+- Clear app cache/local data anytime
+- Contact us for privacy questions or deletion support for submitted feedback data where applicable
+
+## Contact
+
+For privacy, security, or data questions:  
+**aungpyaesone.ucsm@gmail.com**

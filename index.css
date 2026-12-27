@@ -44,6 +44,15 @@ body {
   color: var(--color-text);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+img, svg, video, canvas {
+  max-width: 100%;
+}
+
+button, input, select, textarea {
+  font: inherit;
 }
 
 .leaflet-container {
@@ -249,6 +258,20 @@ body {
 .no-scrollbar {
   -ms-overflow-style: none;
   scrollbar-width: none;
+}
+
+.safe-bottom {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+.page-pad {
+  padding-bottom: calc(6.25rem + env(safe-area-inset-bottom));
+}
+
+@media (min-width: 768px) {
+  .page-pad {
+    padding-bottom: 2.5rem;
+  }
 }
 
 /* Animations */

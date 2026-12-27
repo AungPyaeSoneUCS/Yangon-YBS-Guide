@@ -34,10 +34,8 @@ import {
   Bell,
   Clock,
   Bookmark,
-  Trash2,
-  Megaphone
-} from 'lucide-react';
-import { fetchBusUpdates, postBusUpdate, fetchPredictions, timeAgo, UPDATE_TYPE_META, type BusUpdate, type BusUpdateType, type Prediction } from './busUpdates';
+  Trash2,} from 'lucide-react';
+import { fetchBusUpdates, fetchPredictions, timeAgo, UPDATE_TYPE_META, type BusUpdateType, type Prediction } from './busUpdates';
 import { postFeedback, fetchFeedback, FEEDBACK_TYPE_META, type FeedbackItem, type FeedbackType } from './feedback';
 import { getTripHistory, addTripHistory, removeTripHistoryItem, clearTripHistory, type TripHistoryItem } from './tripHistory';
 import { fetchNotifications, postNotification, getLastSeenNotificationId, setLastSeenNotificationId } from './notifications';
@@ -60,12 +58,6 @@ interface StopOption {
   raw: string;
   display: string;
   id?: number; // Added to support unique identification
-}
-
-interface ChatMessage {
-  role: 'user' | 'assistant';
-  content: string;
-  results?: SearchResult[];
 }
 
 // --- Utils ---
@@ -565,30 +557,30 @@ const MobileBottomNav: React.FC = () => {
   const location = useLocation();
   const items = [
     { id: '/', icon: Home, label: 'ပင်မ' },
-    { id: '/assistant', icon: MessageSquare, label: 'Assistant' },
-    { id: '/ybs-new', icon: Megaphone, label: 'YBS New' },
     { id: '/routes', icon: Bus, label: 'လိုင်းများ' },
     { id: '/find-route', icon: Search, label: 'လမ်းကြောင်း' },
     { id: '/favorites', icon: Star, label: 'အကြိုက်များ' },
   ];
 
   return (
-    <nav className="fixed bottom-0 left-0 right-0 bg-white/90 backdrop-blur-lg border-t border-slate-200/80 flex justify-around items-center h-[4.25rem] px-2 z-[1001] md:hidden safe-area-bottom">
-      {items.map(item => {
-        const isActive = location.pathname === item.id;
-        return (
-          <button
-            key={item.id}
-            onClick={() => navigate(item.id)}
-            className={`flex flex-col items-center justify-center gap-0.5 w-full py-1 min-w-0 transition-colors ${isActive ? 'text-brand' : 'text-slate-500'}`}
-          >
-            <div className={`p-1.5 rounded-xl transition-colors ${isActive ? 'bg-brand-light' : ''}`}>
-              <item.icon size={20} strokeWidth={isActive ? 2.5 : 2} />
-            </div>
-            <span className="text-[10px] font-medium leading-tight truncate">{item.label}</span>
-          </button>
-        );
-      })}
+    <nav className="fixed bottom-0 left-0 right-0 z-[1001] border-t border-slate-200/80 bg-white/92 px-1.5 backdrop-blur-xl md:hidden safe-bottom">
+      <div className="mx-auto flex h-[4.25rem] max-w-lg items-center justify-around gap-0.5">
+        {items.map(item => {
+          const isActive = location.pathname === item.id;
+          return (
+            <button
+              key={item.id}
+              onClick={() => navigate(item.id)}
+              className={`flex min-w-0 flex-1 flex-col items-center justify-center gap-0.5 rounded-xl px-0.5 py-1 transition-colors ${isActive ? 'text-brand' : 'text-slate-500 hover:text-slate-700'}`}
+            >
+              <div className={`p-1.5 rounded-xl transition-colors ${isActive ? 'bg-brand-light' : ''}`}>
+                <item.icon size={20} strokeWidth={isActive ? 2.5 : 2} />
+              </div>
+              <span className="max-w-full truncate text-[9px] font-medium leading-tight sm:text-[10px]">{item.label}</span>
+            </button>
+          );
+        })}
+      </div>
     </nav>
   );
 };
@@ -598,9 +590,7 @@ const Header: React.FC = () => {
   const location = useLocation();
   const navItems = [
     { id: '/', icon: Home, label: 'Home' },
-    { id: '/assistant', icon: MessageSquare, label: 'Assistant' },
     { id: '/routes', icon: Bus, label: 'Routes' },
-    { id: '/ybs-new', icon: Megaphone, label: 'YBS New' },
     { id: '/find-route', icon: Search, label: 'Find Route' },
   ];
 
@@ -616,7 +606,7 @@ const Header: React.FC = () => {
               <h1 className="text-base font-extrabold tracking-tight text-slate-900">YBS Guide</h1>
               <p className="mt-1 text-[10px] font-semibold uppercase tracking-[0.18em] text-slate-500">Yangon bus guide</p>
             </div>
-            <span className="hidden rounded-full bg-brand-light/70 px-2 py-1 text-[10px] font-bold text-brand ring-1 ring-brand/10 sm:inline-flex">v3.1</span>
+            <span className="hidden rounded-full bg-brand-light/70 px-2 py-1 text-[10px] font-bold text-brand ring-1 ring-brand/10 sm:inline-flex">v0.1 Beta</span>
           </div>
         </button>
 
@@ -849,12 +839,10 @@ const HomePage: React.FC<{
   const quickActions = [
     { path: '/find-route', icon: Search, label: 'လမ်းကြောင်း ရှာရန်', color: 'bg-gradient-to-br from-slate-900 to-slate-700', shadow: 'shadow-slate-900/20' },
     { path: '/routes', icon: Bus, label: 'ကားလိုင်းများ', color: 'bg-gradient-to-br from-amber-500 to-orange-600', shadow: 'shadow-amber-600/25' },
-    { path: '/ybs-new', icon: Megaphone, label: 'YBS New', color: 'bg-gradient-to-br from-rose-500 to-orange-500', shadow: 'shadow-rose-500/25' },
-    { path: '/assistant', icon: MessageSquare, label: 'Assistant', color: 'bg-gradient-to-br from-violet-600 to-indigo-600', shadow: 'shadow-violet-600/25' },
   ];
 
   return (
-    <div className="max-w-5xl mx-auto px-4 py-6 md:py-10 space-y-8 pb-24 md:pb-10">
+    <div className="max-w-5xl mx-auto px-4 py-6 md:py-10 space-y-8 page-pad">
       {/* Hero */}
       <section className="ui-hero px-6 py-9 text-center md:px-10 md:py-12">
         <div className="pointer-events-none absolute -right-12 -top-16 h-48 w-48 rounded-full bg-amber-300/30 blur-2xl" aria-hidden="true" />
@@ -877,10 +865,10 @@ const HomePage: React.FC<{
               <Search size={16} /> ခရီးစဉ် စတင်ရှာမည်
             </button>
             <button
-              onClick={() => navigate('/assistant')}
+              onClick={() => navigate('/routes')}
               className="ui-btn border border-slate-200 bg-white/80 px-5 py-2.5 text-sm text-slate-700 shadow-sm backdrop-blur hover:bg-white"
             >
-              <Sparkles size={16} className="text-amber-600" /> Assistant မေးမည်
+              <Bus size={16} className="text-amber-600" /> လိုင်းများ ကြည့်မည်
             </button>
           </div>
         </div>
@@ -916,7 +904,7 @@ const HomePage: React.FC<{
       )}
 
       {/* Quick Actions */}
-      <section className="grid grid-cols-2 md:grid-cols-4 gap-3">
+      <section className="grid grid-cols-1 gap-3 sm:grid-cols-2">
         {quickActions.map(action => (
           <button
             key={action.path}
@@ -1113,7 +1101,7 @@ const RoutesPage: React.FC<{
         />
       </div>
 
-      <div className="flex-1 overflow-y-auto pb-24 md:pb-8">
+      <div className="flex-1 overflow-y-auto page-pad">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
           {filtered.map(r => {
             const isFav = favorites.has(r.id);
@@ -1188,7 +1176,7 @@ const RouteDetailPage: React.FC<{
 
   const routeStops = route.stopsDetailed || [];
 
-  const [showReport, setShowReport] = useState(false);
+
   const [reportNonce, setReportNonce] = useState(0);
   const [predictions, setPredictions] = useState<Prediction[]>([]);
   const [predictionMsg, setPredictionMsg] = useState<string>('');
@@ -1438,14 +1426,7 @@ const RouteDetailPage: React.FC<{
               </div>
             </div>
             <div className="flex items-center gap-1">
-              <button
-                onClick={() => setShowReport(true)}
-                className="ui-btn-icon text-amber-500"
-                title="အချက်အလက် မျှဝေရန်"
-              >
-                <Megaphone size={18} />
-              </button>
-              <button onClick={onClose} className="ui-btn-icon" aria-label="Close">
+<button onClick={onClose} className="ui-btn-icon" aria-label="Close">
                 <X size={18} />
               </button>
             </div>
@@ -1500,7 +1481,7 @@ const RouteDetailPage: React.FC<{
           </div>
 
           <div className="border-t border-slate-100 flex-1 overflow-y-auto bg-white">
-            <div className="p-5 space-y-4 pb-24 md:pb-6">
+            <div className="p-5 space-y-4 page-pad">
               <div className="flex items-center justify-between pb-3 border-b border-slate-100">
                 <div>
                   <p className="ui-label">စုစုပေါင်းမှတ်တိုင်</p>
@@ -1676,25 +1657,10 @@ const RouteDetailPage: React.FC<{
                 Live location အတွက် browser location permission ကို allow လုပ်ထားရပါမည်။
               </div>
 
-              <BusUpdatesFeed
-                key={reportNonce}
-                routeId={route.id}
-                limit={20}
-                title="ဤလိုင်းအချက်အလက်"
-              />
             </div>
           </div>
         </div>
       </div>
-
-   	        {showReport && (
-   	          <ReportBusUpdateModal
-   	            routeId={route.id}
-   	            routeLabel={route.line_name || `YBS ${route.id}`}
-   	            onClose={() => setShowReport(false)}
-   	            onPosted={() => setReportNonce(n => n + 1)}
-   	          />
-    	        )}
     </div>
   );
 };
@@ -1725,7 +1691,7 @@ const StopsPage: React.FC<{ stops: BusStop[], onStopClick: (s: BusStop) => void 
           onChange={(e) => setSearch(e.target.value)}
         />
       </div>
-      <div className="flex-1 overflow-y-auto pb-24 md:pb-8">
+      <div className="flex-1 overflow-y-auto page-pad">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
           {filtered.map(s => (
             <div 
@@ -1753,105 +1719,6 @@ const StopsPage: React.FC<{ stops: BusStop[], onStopClick: (s: BusStop) => void 
           )}
         </div>
       </div>
-    </div>
-  );
-};
-
-const YBSNewPage: React.FC<{ routes: BusRoute[]; onRouteClick: (r: BusRoute) => void }> = ({ routes, onRouteClick }) => {
-  const navigate = useNavigate();
-  const [showReport, setShowReport] = useState(false);
-  const [reportRouteId, setReportRouteId] = useState<string>('');
-  const [refreshKey, setRefreshKey] = useState(0);
-  const [predictionsMap, setPredictionsMap] = useState<Record<string, Prediction[]>>({});
-  const [predictionMessages, setPredictionMessages] = useState<Record<string, string>>({});
-
-  const reportForRoute = (routeId: string) => {
-    setReportRouteId(routeId);
-    setShowReport(true);
-  };
-
-  const loadPredictions = async (updates: BusUpdate[]) => {
-    const routeIds = Array.from(new Set(updates.map(u => u.routeId).filter(Boolean)));
-    const newMap: Record<string, Prediction[]> = {};
-    const newMsgs: Record<string, string> = {};
-    await Promise.all(routeIds.map(async rid => {
-      try {
-        const data = await fetchPredictions(rid);
-        newMap[rid] = data.predictions || [];
-        if (data.message) newMsgs[rid] = data.message;
-      } catch {}
-    }));
-    setPredictionsMap(newMap);
-    setPredictionMessages(newMsgs);
-  };
-
-  return (
-    <div className="max-w-5xl mx-auto px-4 py-5 md:py-8 h-full flex flex-col gap-5">
-      <div className="flex items-center justify-between">
-        <div>
-          <h2 className="text-xl font-bold text-slate-900">YBS New</h2>
-          <p className="text-xs text-slate-500 mt-1">အသုံးပြုသူများမှ မျှဝေထားသော ကားလိုင်း အချက်အလက်များ</p>
-        </div>
-        <button
-          onClick={() => navigate('/routes')}
-          className="ui-btn ui-btn-primary py-2 px-4 rounded-xl text-sm"
-        >
-          <Megaphone size={16} />
-          <span>အချက်အလက် မျှဝေမည်</span>
-        </button>
-      </div>
-
-      <BusUpdatesFeed
-        key={refreshKey}
-        limit={50}
-        title="စူပါမက် အချက်အလက်"
-        onRouteClick={(routeId) => {
-          const r = routes.find(r => r.id === routeId);
-          if (r) onRouteClick(r);
-        }}
-        onLoaded={loadPredictions}
-      />
-
-      {Object.keys(predictionsMap).length > 0 && (
-        <section className="space-y-3">
-          <h3 className="ui-section-title">ယာဉ် ရောက်မည့် ခန့်မှန်းချက်</h3>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-             {Object.entries(predictionsMap).map(([routeId, preds]: [string, Prediction[]]) => {
-              const route = routes.find(r => r.id === routeId);
-              if (!route || !preds.length) return null;
-              return (
-                <div key={routeId} className="ui-card p-4">
-                  <div className="flex items-center gap-2 mb-2">
-                    <RouteBadge routeId={routeId} color={route.color} size="sm" />
-                    <span className="text-sm font-semibold text-slate-800">{route.line_name || `YBS ${routeId}`}</span>
-                  </div>
-                  {predictionMessages[routeId] ? (
-                    <p className="text-xs text-slate-500">{predictionMessages[routeId]}</p>
-                  ) : (
-                    <div className="space-y-1.5">
-                      {preds.slice(0, 4).map((p, i) => (
-                        <div key={i} className="flex items-center justify-between text-xs">
-                          <span className="text-slate-700 font-medium truncate">{p.stop}</span>
-                          <span className="text-slate-500 shrink-0 ml-2">~{p.etaMinutes} မိနစ်</span>
-                        </div>
-                      ))}
-                    </div>
-                  )}
-                </div>
-              );
-            })}
-          </div>
-        </section>
-      )}
-
-      {showReport && (
-        <ReportBusUpdateModal
-          routeId={reportRouteId}
-          routeLabel={reportRouteId ? (routes.find(r => r.id === reportRouteId)?.line_name || `YBS ${reportRouteId}`) : ''}
-          onClose={() => { setShowReport(false); setReportRouteId(''); }}
-          onPosted={() => { setRefreshKey(n => n + 1); setShowReport(false); setReportRouteId(''); }}
-        />
-      )}
     </div>
   );
 };
@@ -2258,7 +2125,7 @@ const RoutePlanDetailPage: React.FC<{
           </div>
 
           <div ref={listRef} className="border-t border-slate-100 flex-1 overflow-y-auto bg-slate-50/50">
-            <div className="p-5 space-y-4 pb-24 md:pb-6">
+            <div className="p-5 space-y-4 page-pad">
               {arrivalAlert && (
                 <div className="flex items-start gap-3 p-3 rounded-xl bg-amber-50 border border-amber-200 text-amber-800">
                   <Bell size={18} className="mt-0.5 shrink-0" />
@@ -2565,7 +2432,7 @@ const FindRoutePage: React.FC<{
   };
 
   return (
-    <div className="max-w-5xl mx-auto px-4 py-5 md:py-8 h-full overflow-y-auto pb-24 md:pb-12 space-y-6">
+    <div className="max-w-5xl mx-auto px-4 py-5 md:py-8 h-full overflow-y-auto page-pad space-y-6">
       <div className="ui-card p-5 md:p-8 space-y-5 max-w-3xl mx-auto">
         <div className="space-y-4">
           <StopSearchInput 
@@ -2816,7 +2683,7 @@ const SettingsPage: React.FC = () => {
   };
 
   return (
-    <div className="max-w-4xl mx-auto px-4 py-6 md:py-8 space-y-6 pb-24 md:pb-8">
+    <div className="max-w-4xl mx-auto px-4 py-6 md:py-8 space-y-6 page-pad">
       <section className="ui-hero px-6 py-7">
         <div className="relative flex items-center gap-4">
           <div className="grid h-12 w-12 place-items-center rounded-2xl bg-slate-900 text-white shadow-lg shadow-slate-900/20">
@@ -2906,7 +2773,7 @@ const SettingsPage: React.FC = () => {
               </div>
               <div>
                 <p className="ui-label text-xs font-medium text-slate-500 uppercase tracking-wider">Version</p>
-                <p className="font-semibold text-slate-800 mt-0.5">3.1</p>
+                <p className="font-semibold text-slate-800 mt-0.5">0.1 Beta</p>
               </div>
             </div>
           </div>
@@ -2925,14 +2792,14 @@ const SettingsPage: React.FC = () => {
         </div>
       </div>
 
-      {/* 3. App Announcement / Version 3.0 Info Card */}
+      {/* 3. App Announcement / Version 0.1 Beta Info Card */}
       <div className="ui-card p-6 bg-white rounded-2xl shadow-sm border border-slate-100 space-y-5">
         <div className="flex items-center gap-4 border-b border-slate-100 pb-4">
           <div className="bg-gradient-to-tr from-amber-500 to-orange-400 p-3 rounded-xl text-white">
             <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/><path d="m5 3 1 2.5L8.5 6 6 7 5 9.5 4 7 1.5 6 4 5.5z"/><path d="m19 17 1 2.5 2.5.5-2.5 1-1 2.5-1-2.5-2.5-1 2.5-1z"/></svg>
           </div>
           <div>
-            <h3 className="font-semibold text-slate-900">What's New in V3.1</h3>
+            <h3 className="font-semibold text-slate-900">What's New in v0.1 Beta</h3>
             <p className="text-sm text-slate-500">ဗားရှင်းသစ် အချက်အလက်များ</p>
           </div>
         </div>
@@ -2940,42 +2807,27 @@ const SettingsPage: React.FC = () => {
         {/* Main Banner Text */}
         <div className="bg-blue-50/60 rounded-xl p-4 border border-blue-100/50">
           <p className="text-sm text-slate-700 leading-relaxed font-medium">
-            <span className="font-semibold text-blue-600">YBS Guide Version 3.1</span> ကို စတင်အသုံးပြုနိုင်ပြီဖြစ်ကြောင်း သတင်းကောင်းပါးအပ်ပါတယ် ✌️
+            <span className="font-semibold text-blue-600">YBS Guide Version 0.1 Beta</span> ကို စတင်အသုံးပြုနိုင်ပြီဖြစ်ကြောင်း သတင်းကောင်းပါးအပ်ပါတယ် ✌️
           </p>
           <p className="text-sm text-slate-600 leading-relaxed mt-2">
-            ရန်ကုန်မြို့နေ မိဘပြည်သူများ ဘတ်စ်ကားစီးနင်းရာတွင် ပိုမိုအဆင်ပြေချောမွေ့စေဖို့အတွက် YBS Guide Version 3.1 ကို အောက်ပါ Features အသစ်တွေနဲ့ မွမ်းမံထားပါတယ်။
+            ရန်ကုန်မြို့နေ မိဘပြည်သူများအတွက် လိုင်းရှာဖွေခြင်း၊ မှတ်တိုင်ကြည့်ရှားခြင်းနှင့် လမ်းကြောင်းစီစဉ်ခြင်းတို့ကို အဆင်ပြေစေဖို့ YBS Guide Version 0.1 Beta ဖြင့် စတင်ဝန်ဆောင်မှုပေးနေပါပြီ။
           </p>
         </div>
 
         {/* Features List */}
         <div className="space-y-3">
           <div className="flex items-start gap-3">
-            <div className="mt-1 bg-emerald-100 p-1 rounded-full text-emerald-600">
-              <CheckCircle2 size={14} />
-            </div>
-            <div>
-              <p className="text-sm font-semibold text-slate-800">AI-Powered Assistant</p>
-              <p className="text-xs text-slate-500">လမ်းကြောင်းများကို မြန်မာလို မေးမြန်းနိုင်ခြင်း။</p>
-            </div>
-          </div>
-
-          <div className="flex items-start gap-3">
-            <div className="mt-1 bg-emerald-100 p-1 rounded-full text-emerald-600">
-              <CheckCircle2 size={14} />
-            </div>
+            <div className="mt-1 bg-emerald-100 p-1 rounded-full text-emerald-600"><CheckCircle2 size={14} /></div>
             <div>
               <p className="text-sm font-semibold text-slate-800">Arrival Alerts</p>
-              <p className="text-xs text-slate-500">မှတ်တိုင်နီးကပ်လျှင် ဖုန်းပေါ်တွင် သတိပေးချက်ပေးပို့ခြင်း။</p>
+              <p className="text-xs text-slate-500">ရွေးချယ်ထားသော မှတ်တိုင် နီးကပ်လျှင် ဒေသတွင်း အကြောင်းကြားချက် ရရှိနိုင်ပါသည်</p>
             </div>
           </div>
-
           <div className="flex items-start gap-3">
-            <div className="mt-1 bg-emerald-100 p-1 rounded-full text-emerald-600">
-              <CheckCircle2 size={14} />
-            </div>
+            <div className="mt-1 bg-emerald-100 p-1 rounded-full text-emerald-600"><CheckCircle2 size={14} /></div>
             <div>
               <p className="text-sm font-semibold text-slate-800">Advanced Route Finding</p>
-              <p className="text-xs text-slate-500">အမြန်ဆုံးနှင့် အဆင်ပြေဆုံး လမ်းကြောင်းများကို ပိုမိုတိကျစွာ ရှာဖွေပေးခြင်း။</p>
+              <p className="text-xs text-slate-500">တိုက်ရိုက်နှင့် တစ်ဆင့်ပြောင်း လမ်းကြောင်းများကို ရှာဖွေနိုင်ပါသည်</p>
             </div>
           </div>
         </div>
@@ -2988,16 +2840,24 @@ const SettingsPage: React.FC = () => {
             <MessageSquare size={20} />
           </div>
           <div>
-            <h3 className="font-semibold text-slate-900">အကြံပြုချက် / အမှားတွက်</h3>
-            <p className="text-sm text-slate-500">ကားလိုင်း သို့မဟုတ် App နှင့်ပတ်သက်သော အကြံပြုချက် ပို့ပါ။</p>
+            <h3 className="font-semibold text-slate-900">အကြံပြုချက် / ပြဿနာ တိုင်ကြားရန်</h3>
+            <p className="text-sm text-slate-500">အမှားတွေ့ရင် သို့မဟုတ် App ကို ပိုကောင်းအောင် အကြံပြုချက် ပေးနိုင်ပါတယ်</p>
           </div>
         </div>
-        <button
-          onClick={() => setFeedbackOpen(true)}
-          className="w-full py-2.5 rounded-xl text-sm font-medium bg-brand text-white hover:bg-brand/90 active:scale-[0.98] transition-all"
-        >
-          အကြံပြုချက် ပို့မည်
-        </button>
+        <div className="grid gap-2 sm:grid-cols-2">
+          <button
+            onClick={() => setFeedbackOpen(true)}
+            className="w-full py-2.5 rounded-xl text-sm font-medium bg-brand text-white hover:bg-brand/90 active:scale-[0.98] transition-all"
+          >
+            အကြံပြုချက် ပို့မည်
+          </button>
+          <button
+            onClick={() => navigate('/privacy')}
+            className="w-full py-2.5 rounded-xl text-sm font-medium bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 active:scale-[0.98] transition-all"
+          >
+            Privacy & Security
+          </button>
+        </div>
       </div>
 
       {/* 4. Donation Card */}
@@ -3178,7 +3038,7 @@ const AdminPage: React.FC = () => {
 
   if (!authed) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-slate-50 px-4">
+      <div className="min-h-screen flex items-center justify-center bg-slate-50 px-4 py-8">
         <div className="w-full max-w-sm">
           <div className="bg-white rounded-2xl shadow-lg border border-slate-100 p-6 space-y-5">
             <div className="text-center space-y-2">
@@ -3236,7 +3096,7 @@ const AdminPage: React.FC = () => {
         </button>
       </div>
 
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
         {Object.entries(typeMeta).map(([key, meta]) => {
           const count = counts[key] || 0;
           return (
@@ -3425,7 +3285,7 @@ const FavoritesPage: React.FC<{
   const hasAny = trips.length > 0 || favStopList.length > 0 || favRouteList.length > 0;
 
   return (
-    <div className="max-w-5xl mx-auto px-4 py-5 md:py-8 h-full overflow-y-auto pb-24 md:pb-12 space-y-6">
+    <div className="max-w-5xl mx-auto px-4 py-5 md:py-8 h-full overflow-y-auto page-pad space-y-6">
       <div className="flex items-center gap-3">
         <button onClick={() => navigate('/')} className="ui-btn-icon" aria-label="Go home">
           <ArrowRight size={18} className="rotate-180" />
@@ -3533,123 +3393,6 @@ const FavoritesPage: React.FC<{
         </section>
       )}
       </div>
-  );
-};
-
-const ReportBusUpdateModal: React.FC<{
-  routeId: string;
-  routeLabel: string;
-  defaultStop?: string;
-  onClose: () => void;
-  onPosted: () => void;
-}> = ({ routeId, routeLabel, defaultStop, onClose, onPosted }) => {
-  const [type, setType] = useState<BusUpdateType>('started');
-  const [stop, setStop] = useState(defaultStop || '');
-  const [note, setNote] = useState('');
-  const [submitting, setSubmitting] = useState(false);
-  const [error, setError] = useState<string | null>(null);
-
-  const handleSubmit = async () => {
-    setSubmitting(true);
-    setError(null);
-    const ok = await postBusUpdate({
-      routeId,
-      type,
-      stop: stop.trim() || undefined,
-      note: note.trim() || undefined,
-      userId: getUserId(),
-    });
-    setSubmitting(false);
-    if (ok) {
-      onPosted();
-      onClose();
-    } else {
-      setError('အချက်အလက် မျှဝေရာတွင် အမှားရှိပါသည်။ နောက်မှ ထပ်ကြိုးစားပါ။');
-    }
-  };
-
-  return (
-    <div className="fixed inset-0 z-[1100] flex items-center justify-center p-0 md:p-4 bg-slate-900/40 backdrop-blur-sm animate-fade-in">
-      <div className="bg-white w-full max-w-md rounded-2xl md:rounded-2xl max-h-[90vh] flex flex-col overflow-hidden shadow-lg">
-        <div className="px-5 py-4 flex items-center justify-between border-b border-slate-100 shrink-0">
-          <div className="flex items-center gap-2">
-            <div className="bg-amber-100 p-2 rounded-lg text-amber-600">
-              <Megaphone size={16} />
-            </div>
-            <h3 className="font-semibold text-slate-900 text-sm">အချက်အလက် မျှဝေရန်</h3>
-          </div>
-          <button onClick={onClose} className="ui-btn-icon" aria-label="Close"><X size={18} /></button>
-        </div>
-
-        <div className="p-5 space-y-4 overflow-y-auto">
-          <div className="flex items-center gap-2">
-            <RouteBadge routeId={routeId} color="#10b981" size="sm" />
-            <span className="text-sm font-bold text-slate-800">{routeLabel}</span>
-          </div>
-
-          <div>
-            <p className="ui-label mb-2">အချက်အလက် အမျိုးအစား</p>
-            <div className="flex flex-wrap gap-2">
-              {(Object.keys(UPDATE_TYPE_META) as BusUpdateType[]).map(t => {
-                const meta = UPDATE_TYPE_META[t];
-                const active = type === t;
-                return (
-                  <button
-                    key={t}
-                    onClick={() => setType(t)}
-                    className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold border transition-colors ${
-                      active ? `${meta.bg} ${meta.color}` : 'bg-white text-slate-500 border-slate-200'
-                    }`}
-                  >
-                    <span className={`w-1.5 h-1.5 rounded-full ${meta.dot}`} />
-                    {meta.label}
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-
-          <div>
-            <p className="ui-label mb-1.5">မှတ်တိုင် (ရှိလျှင်)</p>
-            <input
-              type="text"
-              value={stop}
-              onChange={(e) => setStop(e.target.value)}
-              placeholder="ဥပမာ - ဆူးလေမှတ်တိုင်"
-              className="ui-input"
-            />
-          </div>
-
-          <div>
-            <p className="ui-label mb-1.5">မှတ်ချက် (ရှိလျှင်)</p>
-            <textarea
-              value={note}
-              onChange={(e) => setNote(e.target.value)}
-              rows={2}
-              placeholder="အသေးစိတ် အချက်အလက်..."
-              className="ui-input resize-none"
-            />
-          </div>
-
-          {error && <p className="text-xs text-rose-500">{error}</p>}
-
-          <p className="text-[11px] text-slate-500 leading-relaxed">
-            ဤအချက်အလက်ကို အခြားအသုံးပြုသူများ အားလုံး မြင်နိုင်ပါမည်။
-          </p>
-        </div>
-
-        <div className="px-5 py-4 border-t border-slate-100 shrink-0">
-          <button
-            onClick={handleSubmit}
-            disabled={submitting}
-            className="ui-btn ui-btn-primary w-full py-3 rounded-xl disabled:opacity-60"
-          >
-            {submitting ? <RefreshCw size={18} className="animate-spin" /> : <Megaphone size={18} />}
-            <span>မျှဝေမည်</span>
-          </button>
-        </div>
-      </div>
-    </div>
   );
 };
 
@@ -3771,105 +3514,86 @@ const FeedbackModal: React.FC<{
   );
 };
 
-const BusUpdatesFeed: React.FC<{
-  routeId?: string;
-  limit?: number;
-  title?: string;
-  onRouteClick?: (routeId: string) => void;
-  onLoaded?: (updates: BusUpdate[]) => void;
-}> = ({ routeId, limit = 20, title, onRouteClick, onLoaded }) => {
-  const [updates, setUpdates] = useState<BusUpdate[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(false);
-
-  const load = useCallback(() => {
-    setLoading(true);
-    setError(false);
-    fetchBusUpdates({ routeId, limit })
-      .then(setUpdates)
-      .catch(() => setError(true))
-      .finally(() => setLoading(false));
-  }, [routeId, limit]);
-
-  useEffect(() => { load(); }, [load]);
-
-  useEffect(() => {
-    if (!loading && updates.length > 0 && onLoaded) {
-      onLoaded(updates);
-    }
-  }, [loading, updates, onLoaded]);
-
-  return (
-    <section className="space-y-3">
-      <div className="flex items-center justify-between">
-        <h3 className="ui-section-title">{title || 'ယာဉ်လိုင်း အချက်အလက် (အသုံးပြုသူများ)'}</h3>
-        <button onClick={load} disabled={loading} className="text-slate-500 hover:text-slate-600 p-1" title="ပြန်လည်ရယူရန်">
-          <RefreshCw size={15} className={loading ? 'animate-spin' : ''} />
-        </button>
-      </div>
-
-      {loading && updates.length === 0 ? (
-        <div className="flex items-center gap-2 text-slate-500 text-sm py-4">
-          <RefreshCw size={14} className="animate-spin" /> ရယူနေပါသည်...
-        </div>
-      ) : error ? (
-        <p className="text-sm text-rose-500 py-4">အချက်အလက် ရယူ၍ မရပါ။</p>
-      ) : updates.length === 0 ? (
-        <p className="text-sm text-slate-500 py-4">လောလောဆယ် အချက်အလက် မရှိသေးပါ။ ပထမဆုံး မျှဝေသူ ဖြစ်လိုက်ပါ။</p>
-      ) : (
-        <div className="space-y-2">
-          {updates.map(u => {
-            const meta = UPDATE_TYPE_META[u.type];
-            return (
-              <div key={u.id} className="ui-card p-3 flex items-start gap-3">
-                <div className="bg-slate-100 p-2 rounded-lg text-slate-500 shrink-0">
-                  <Megaphone size={14} />
-                </div>
-                <div className="min-w-0 flex-1">
-                  <div className="flex items-center gap-2 flex-wrap">
-                    <button
-                      onClick={() => onRouteClick && u.routeId && onRouteClick(u.routeId)}
-                      className={onRouteClick ? 'cursor-pointer' : 'cursor-default'}
-                    >
-                      <RouteBadge routeId={u.routeId} color="#10b981" size="sm" />
-                    </button>
-                    <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full border ${meta.bg} ${meta.color}`}>
-                      {meta.label}
-                    </span>
-                    <span className="text-[10px] text-slate-500 ml-auto">{timeAgo(u.createdAt)}</span>
-                  </div>
-                  {u.stop && <p className="text-sm font-semibold text-slate-800 mt-1.5 truncate">📍 {u.stop}</p>}
-                  {u.note && <p className="text-xs text-slate-500 mt-0.5 leading-relaxed">{u.note}</p>}
-                </div>
-              </div>
-            );
-          })}
-        </div>
-      )}
-    </section>
-  );
-};
-
 const PrivacyPolicyPage: React.FC = () => (
-  <article className="max-w-3xl mx-auto px-5 py-10 pb-20 prose prose-slate">
-    <p className="text-sm text-slate-500">Last updated: 1 October 2026</p>
-    <h1>YBS Guide Privacy Policy</h1>
-    <p>YBS Guide is a Yangon bus-route guide. This policy explains what the app accesses, stores, uses, and shares.</p>
-    <h2>Location data</h2>
-    <p><strong>Before requesting location permission, the app shows an in-app disclosure and asks for your explicit consent.</strong></p>
-    <p>When you choose Near Me, map picking, live tracking, walking directions, or an arrival alert, YBS Guide accesses and uses your device's precise location.</p>
-    <ul>
-      <li><strong>Why:</strong> to find nearby bus stops, show your position on a map, calculate route distance, and notify you when an arrival-alert stop is near.</li>
-      <li><strong>How:</strong> location is used to calculate distances and alert status on the device.</li>
-      <li><strong>Background access:</strong> used only while you explicitly enable Arrival Alert, including when the app is in the background or the screen is off. The service stops when the alert is cleared or completed.</li>
-      <li><strong>Sharing:</strong> GPS coordinates are not sent to the YBS application API, sold, or shared with third parties.</li>
-    </ul>
-    <h2>Data stored on the device</h2>
-    <p>Route and stop data, favorites, saved trips, recent searches, notification state, and an active arrival-alert queue may be stored locally to provide the corresponding features.</p>
-    <h2>Network requests</h2>
-    <p>The app may contact the YBS service for route refreshes, bus-position updates, arrival estimates, notifications, and feedback links. Requests contain feature-related route or request parameters, not GPS coordinates.</p>
-    <h2>Notifications and deletion</h2>
-    <p>If you grant notification permission or enable Arrival Alert, the app may display a local notification, vibrate, or speak an arrival message. Local data can be removed from Settings or by clearing app storage. Contact <a href="mailto:aungpyaesone.ucsm@gmail.com">aungpyaesone.ucsm@gmail.com</a> with privacy questions or deletion requests.</p>
+  <article className="mx-auto max-w-4xl space-y-6 px-4 py-8 page-pad md:py-12">
+    <section className="ui-hero p-6 md:p-8">
+      <p className="text-xs font-bold uppercase tracking-[0.18em] text-amber-700">Privacy & Security</p>
+      <h1 className="mt-2 text-3xl font-extrabold tracking-tight text-slate-900 md:text-4xl">YBS Guide Privacy Policy</h1>
+      <p className="mt-3 max-w-2xl text-sm leading-relaxed text-slate-600 md:text-base">
+        YBS Guide is built to help people move around Yangon safely and confidently. This policy explains what the app accesses, what stays on your device, and how we handle your information.
+      </p>
+      <div className="mt-4 flex flex-wrap gap-2 text-xs">
+        <span className="ui-badge border border-white/70 bg-white/80 text-slate-700">Last updated: 27 December 2026</span>
+        <span className="ui-badge border border-emerald-100 bg-emerald-50 text-emerald-700">No ads</span>
+        <span className="ui-badge border border-blue-100 bg-blue-50 text-blue-700">No GPS sold or shared</span>
+      </div>
+    </section>
+
+    <section className="grid gap-4 md:grid-cols-2">
+      <div className="ui-card p-5 md:p-6">
+        <h2 className="text-lg font-bold text-slate-900">Information we use</h2>
+        <ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-relaxed text-slate-600">
+          <li><strong className="text-slate-800">Location (optional):</strong> used only when you choose Near Me, map picking, live tracking, route planning with GPS, or an arrival alert.</li>
+          <li><strong className="text-slate-800">Local app data:</strong> favorites, saved trips, recent searches, cached routes/stops, and notification/alert state stored on your device.</li>
+          <li><strong className="text-slate-800">Community submissions:</strong> feedback you submit may include route/stop details, message text, and an anonymous local ID.</li>
+        </ul>
+      </div>
+      <div className="ui-card p-5 md:p-6">
+        <h2 className="text-lg font-bold text-slate-900">What we do not do</h2>
+        <ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-relaxed text-slate-600">
+          <li>We do not sell your personal information.</li>
+          <li>We do not require an account to use core route-finding features.</li>
+          <li>We do not send your precise GPS coordinates to the YBS app API as part of normal route search.</li>
+          <li>We do not use your data for third-party advertising profiles.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section className="ui-card space-y-4 p-5 md:p-6">
+      <h2 className="text-lg font-bold text-slate-900">Location, notifications, and device permissions</h2>
+      <p className="text-sm leading-relaxed text-slate-600">
+        Before requesting location permission, YBS Guide shows an in-app disclosure and asks for your explicit consent. You can deny permission and still use many features manually.
+      </p>
+      <div className="grid gap-3 sm:grid-cols-2">
+        <div className="rounded-xl border border-slate-100 bg-slate-50 p-4">
+          <p className="text-sm font-semibold text-slate-800">Location</p>
+          <p className="mt-1 text-sm leading-relaxed text-slate-600">Used to find nearby stops, show your position on the map, and trigger arrival alerts. Background location is used only when you explicitly enable an arrival alert.</p>
+        </div>
+        <div className="rounded-xl border border-slate-100 bg-slate-50 p-4">
+          <p className="text-sm font-semibold text-slate-800">Notifications</p>
+          <p className="mt-1 text-sm leading-relaxed text-slate-600">Used for local arrival reminders when you enable alerts. You can turn notification permission off in your device settings at any time.</p>
+        </div>
+      </div>
+    </section>
+
+    <section className="ui-card space-y-3 p-5 md:p-6">
+      <h2 className="text-lg font-bold text-slate-900">Data storage and security</h2>
+      <ul className="list-disc space-y-2 pl-5 text-sm leading-relaxed text-slate-600">
+        <li>Route and stop data is cached locally for faster loading and offline-friendly use.</li>
+        <li>Local data can be removed from Settings (Clear Cache / app data controls) or by clearing the app/browser storage on your device.</li>
+        <li>Network requests use HTTPS when available and only send data needed for the requested feature (such as route updates, notifications, or feedback).</li>
+        <li>Feedback submissions are stored for service quality and moderation. Automated cleanup may remove old records.</li>
+      </ul>
+    </section>
+
+    <section className="ui-card space-y-3 p-5 md:p-6">
+      <h2 className="text-lg font-bold text-slate-900">Your choices</h2>
+      <ul className="list-disc space-y-2 pl-5 text-sm leading-relaxed text-slate-600">
+        <li>You can use manual stop selection instead of GPS.</li>
+        <li>You can clear cached/local data from the app settings or your device.</li>
+        <li>You can disable location and notification permissions from your device settings.</li>
+        <li>You can contact us for privacy questions or deletion support for submitted feedback data where applicable.</li>
+      </ul>
+    </section>
+
+    <section className="ui-card p-5 md:p-6">
+      <h2 className="text-lg font-bold text-slate-900">Contact</h2>
+      <p className="mt-2 text-sm leading-relaxed text-slate-600">
+        For privacy, security, or data questions, contact:
+        {' '}<a className="font-semibold text-brand hover:underline" href="mailto:aungpyaesone.ucsm@gmail.com">aungpyaesone.ucsm@gmail.com</a>
+      </p>
+      <p className="mt-3 text-xs text-slate-500">Developer: AungPyaeSoneUCS • App: YBS Guide</p>
+    </section>
   </article>
 );
 
@@ -3972,7 +3696,6 @@ const App: React.FC = () => {
               onStopClick={setActiveStop}
             />
           } />
-          <Route path="/ybs-new" element={<YBSNewPage routes={routes} onRouteClick={setActiveRoute} />} />
           <Route path="/find-route" element={
             <FindRoutePage 
               routes={routes} 
@@ -3997,11 +3720,6 @@ const App: React.FC = () => {
           } />
           <Route path="/settings" element={<SettingsPage />} />
           <Route path="/admin" element={<AdminPage />} />
-          <Route path="/assistant" element={
-             <div className="max-w-3xl mx-auto p-4 h-[calc(100vh-140px)]">
-                <ChatInterface routes={routes} stops={stops} onRouteClick={setActiveRoute} />
-             </div>
-          } />
         </Routes>
       </main>
 
@@ -4025,118 +3743,6 @@ const App: React.FC = () => {
       )}
 
       <MobileBottomNav />
-    </div>
-  );
-};
-
-const ChatInterface: React.FC<{ routes: BusRoute[], stops: BusStop[], onRouteClick: (r: BusRoute) => void }> = ({ routes, stops, onRouteClick }) => {
-  const [input, setInput] = useState('');
-  const [messages, setMessages] = useState<ChatMessage[]>([
-    { role: 'assistant', content: 'မင်္ဂလာပါ! ဘယ်ကိုသွားချင်ပါသလဲ? ဥပမာ - "မြေနီကုန်းကနေ ဆူးလေကို ဘယ်လိုသွားရမလဲ" လို့ မေးမြန်းနိုင်ပါတယ်။' }
-  ]);
-  const [loading, setLoading] = useState(false);
-  const scrollRef = useRef<HTMLDivElement>(null);
-  const navigate = useNavigate();
-
-  const stopNames = useMemo(() => stops.map(s => s.name_mm), [stops]);
-
-  const handleSend = async () => {
-    if (!input.trim() || loading) return;
-    
-    const userMsg = input.trim();
-    setInput('');
-    setMessages(prev => [...prev, { role: 'user', content: userMsg }]);
-    setLoading(true);
-
-    const extracted = extractStopsFromText(userMsg, stopNames);
-    
-    setTimeout(async () => {
-      if (extracted && extracted.start && extracted.end) {
-        const results = await performBFS(extracted.start, extracted.end, routes, stops);
-        if (results.length > 0) {
-          setMessages(prev => [...prev, { 
-            role: 'assistant', 
-            content: `${extracted.start} မှ ${extracted.end} သို့ သွားနိုင်သော လမ်းကြောင်း ${results.length} ခု တွေ့ရှိပါသည်။`,
-            results: results.slice(0, 3)
-          }]);
-        } else {
-          setMessages(prev => [...prev, { role: 'assistant', content: 'စိတ်မရှိပါနဲ့၊ အဲ့ဒီမှတ်တိုင်နှစ်ခုကြား တိုက်ရိုက် သို့မဟုတ် တစ်ဆင့်ပြောင်း လမ်းကြောင်း ရှာမတွေ့ပါ။' }]);
-        }
-      } else {
-        setMessages(prev => [...prev, { role: 'assistant', content: 'တောင်းပန်ပါတယ်။ မှတ်တိုင်အမည်တွေကို သေချာမသိလိုက်လို့ပါ။ "A မှ B သို့" ဆိုတဲ့ ပုံစံမျိုးနဲ့ ပြန်မေးပေးပါဦး။' }]);
-      }
-      setLoading(false);
-    }, 800);
-  };
-
-  useEffect(() => {
-    if (scrollRef.current) {
-      scrollRef.current.scrollTop = scrollRef.current.scrollHeight;
-    }
-  }, [messages]);
-
-  return (
-    <div className="flex flex-col h-full bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden">
-      <div className="flex-1 overflow-y-auto p-4 space-y-4" ref={scrollRef}>
-        {messages.map((m, i) => (
-          <div key={i} className={`flex ${m.role === 'user' ? 'justify-end' : 'justify-start'}`}>
-            <div className={`max-w-[85%] p-3 rounded-2xl text-sm ${
-              m.role === 'user' ? 'bg-brand text-white rounded-tr-none' : 'bg-slate-100 text-slate-800 rounded-tl-none'
-            }`}>
-              <p className="leading-relaxed">{m.content}</p>
-              {m.results && (
-                <div className="mt-3 space-y-2">
-                  {m.results.map((res, ri) => (
-                    <div 
-                      key={ri} 
-                      onClick={() => navigate('/route-plan-detail', { state: { steps: res.steps } })}
-                      className="bg-white/80 p-2 rounded-xl border border-slate-200 text-slate-800 cursor-pointer hover:bg-white transition-colors"
-                    >
-                      <div className="flex items-center gap-1.5 flex-wrap">
-                        {res.steps.map((s, si) => (
-                          <React.Fragment key={si}>
-                            <span className="text-[10px] font-bold px-1.5 py-0.5 rounded bg-slate-900 text-white">YBS {s.route.id}</span>
-                            {si < res.steps.length - 1 && <ChevronRight size={10} className="text-slate-500" />}
-                          </React.Fragment>
-                        ))}
-                      </div>
-                      <p className="text-[10px] mt-1.5 text-slate-500">
-                        {res.transferCount === 0 ? 'တိုက်ရိုက်' : `${res.transferCount} ဆင့်ပြောင်း`} • {res.totalDistance.toFixed(1)} km
-                      </p>
-                    </div>
-                  ))}
-                </div>
-              )}
-            </div>
-          </div>
-        ))}
-        {loading && (
-          <div className="flex justify-start">
-            <div className="bg-slate-100 p-3 rounded-2xl rounded-tl-none">
-              <RefreshCw size={16} className="animate-spin text-slate-500" />
-            </div>
-          </div>
-        )}
-      </div>
-      <div className="p-4 border-t border-slate-100 bg-slate-50">
-        <div className="flex gap-2">
-          <input 
-            type="text" 
-            className="ui-input flex-1 bg-white"
-            placeholder="မေးမြန်းလိုသည်များကို ရိုက်ထည့်ပါ..."
-            value={input}
-            onChange={(e) => setInput(e.target.value)}
-            onKeyDown={(e) => e.key === 'Enter' && handleSend()}
-          />
-          <button 
-            onClick={handleSend}
-            disabled={!input.trim() || loading}
-            className="ui-btn ui-btn-primary p-3 rounded-xl"
-          >
-            <Send size={18} />
-          </button>
-        </div>
-      </div>
     </div>
   );
 };
